@@ -192,6 +192,38 @@ wss.on('connection', (ws) => {
         break;
       }
 
+      case 'reconnect': {
+        const { code, name } = payload;
+        const room = getRoomByCode(code);
+        if (!room) {
+          sendTo(connectionId, { type: 'error', payload: { message: 'Room no longer exists' } });
+          return;
+        }
+        const existingPlayer = room.players.find((p) => p.name === name);
+        if (existingPlayer) {
+          existingPlayer.id = connectionId;
+          room.connectionIds.push(connectionId);
+          room.connectionIds = [...new Set(room.connectionIds)];
+        } else if (room.hostConnectionId === null || room.players.length === 0) {
+          const player = {
+            id: connectionId,
+            name: name || 'Host',
+            passesRemaining: 3,
+            answersPerTier: { 1: 0, 2: 0, 3: 0 },
+            questionsAnswered: [],
+          };
+          room.players.push(player);
+          room.connectionIds.push(connectionId);
+          room.hostConnectionId = connectionId;
+        }
+        sendTo(connectionId, {
+          type: 'state_update',
+          payload: { players: room.players, gameState: room.gameState },
+        });
+        broadcast(room.code, { type: 'player_joined', payload: { players: room.players } }, connectionId);
+        break;
+      }
+
       case 'end_session': {
         const room = getRoomByConnectionId(connectionId);
         if (!room) return;

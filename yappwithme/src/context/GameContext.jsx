@@ -158,12 +158,19 @@ function gameReducer(state, action) {
       };
 
     case 'RESET_GAME':
-      return { ...initialState, isOnline: state.isOnline };
+      return {
+        ...initialState,
+        isLoading: false,
+        questions: state.questions,
+        isOnline: state.isOnline,
+      };
 
     case 'NEW_GAME':
       return {
         ...initialState,
         mode: state.mode,
+        phase: 'number_pick',
+        isLoading: false,
         players: state.players,
         questions: state.questions,
         questionsRemaining: {

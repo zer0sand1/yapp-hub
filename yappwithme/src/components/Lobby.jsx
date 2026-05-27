@@ -30,6 +30,10 @@ function Lobby({ send }) {
 
   const handleJoinRoom = () => {
     if (joinCode.trim().length < 6) return;
+    sessionStorage.setItem('yappwithme_room', JSON.stringify({
+      code: joinCode.toUpperCase(),
+      name: joinName.trim(),
+    }));
     send('join_room', { code: joinCode.toUpperCase(), name: joinName.trim() });
   };
 
@@ -51,6 +55,7 @@ function Lobby({ send }) {
   };
 
   const goBack = () => {
+    sessionStorage.removeItem('yappwithme_room');
     dispatch({ type: 'RESET_GAME' });
   };
 

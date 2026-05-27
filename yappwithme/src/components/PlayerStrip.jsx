@@ -1,3 +1,4 @@
+import tierConfig from '../data/tierConfig.json';
 import styles from './PlayerStrip.module.css';
 
 function passColor(remaining) {
@@ -6,9 +7,14 @@ function passColor(remaining) {
   return '#ef4444';
 }
 
-function PlayerStrip({ players, currentAnswererId, showEndButton, onEndSession }) {
+function PlayerStrip({ players, currentAnswererId, tier, showEndButton, onEndSession }) {
+  const tierInfo = tierConfig[tier] || tierConfig[1];
+
   return (
     <div className={styles.strip}>
+      <div className={styles.tierBadge} style={{ borderColor: tierInfo.accent, color: tierInfo.accent }}>
+        T{tier}
+      </div>
       <div className={styles.players}>
         {players.map((p) => (
           <div

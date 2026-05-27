@@ -108,6 +108,7 @@ function AppContent() {
         <PlayerStrip
           players={state.players}
           currentAnswererId={state.currentAnswererId}
+          tier={state.tier}
           showEndButton={!isRemote || state.isHost}
           onEndSession={() => {
             if (window.confirm('End the session?')) {
@@ -120,7 +121,7 @@ function AppContent() {
           }}
         />
       )}
-      {state.phase === 'number_pick' && (
+      {state.phase === 'number_pick' && state.questionsRemaining[state.tier]?.length > 0 && (
         <NumberScroller
           max={state.questionsRemaining[state.tier].length}
           tier={state.tier}
@@ -132,6 +133,13 @@ function AppContent() {
             if (!question) return;
             if (isRemote) {
               send('select_number', { questionId: question.id, tier });
+            } else if (state.players.length === 2) {
+              const otherPlayer = state.players.find((p) => p.id !== state.lastAnswererId);
+              const answerer = otherPlayer || state.players[0];
+              dispatch({ type: 'SELECT_NUMBER', payload: { questionId: question.id, tier } });
+              dispatch({ type: 'SET_LAST_ANSWERER', payload: answerer.id });
+              dispatch({ type: 'SET_CURRENT_ANSWERER', payload: answerer.id });
+              dispatch({ type: 'SET_PHASE', payload: 'question' });
             } else {
               dispatch({ type: 'SELECT_NUMBER', payload: { questionId: question.id, tier } });
               dispatch({ type: 'SET_PHASE', payload: 'bottle_spin' });
@@ -139,7 +147,46 @@ function AppContent() {
           }}
         />
       )}
-      {state.phase === 'bottle_spin' && (
+      {state.phase === 'number_pick' && state.questionsRemaining[state.tier]?.length === 0 && (
+        <div style={{
+          position: 'fixed', inset: 0, display: 'flex', flexDirection: 'column',
+          alignItems: 'center', justifyContent: 'center', zIndex: 1, padding: '2rem', gap: '1rem',
+        }}>
+          <p style={{ fontFamily: 'var(--font-family)', fontSize: '1.2rem', color: '#fff' }}>
+            {state.tier < 3
+              ? 'All questions in this tier have been answered.'
+              : 'All questions have been answered!'}
+          </p>
+          {state.tier < 3 ? (
+            <button
+              onClick={() => {
+                const next = state.tier + 1;
+                dispatch({ type: 'UNLOCK_TIER', payload: next });
+                dispatch({ type: 'SET_TIER', payload: next });
+              }}
+              style={{
+                padding: '0.75rem 2rem', border: 'none', borderRadius: '24px',
+                background: 'rgba(255,255,255,0.2)', color: '#fff',
+                fontFamily: 'var(--font-family)', fontSize: '1rem', cursor: 'pointer',
+              }}
+            >
+              Advance to Tier {state.tier + 1}
+            </button>
+          ) : (
+            <button
+              onClick={() => dispatch({ type: 'SET_PHASE', payload: 'summary' })}
+              style={{
+                padding: '0.75rem 2rem', border: 'none', borderRadius: '24px',
+                background: 'rgba(255,255,255,0.2)', color: '#fff',
+                fontFamily: 'var(--font-family)', fontSize: '1rem', cursor: 'pointer',
+              }}
+            >
+              End Session
+            </button>
+          )}
+        </div>
+      )}
+      {state.phase === 'bottle_spin' && state.players.length > 2 && (
         <BottleSpin
           players={state.players}
           excludeId={state.lastAnswererId}

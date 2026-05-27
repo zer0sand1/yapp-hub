@@ -22,6 +22,16 @@ export function useWebSocket(dispatch) {
         dispatch({ type: 'SET_DISCONNECTED', payload: false });
       }
 
+      const stored = sessionStorage.getItem('yappwithme_room');
+      if (stored) {
+        try {
+          const { code, name } = JSON.parse(stored);
+          if (code) {
+            ws.send(JSON.stringify({ type: 'reconnect', payload: { code, name: name || '' } }));
+          }
+        } catch {}
+      }
+
       while (messageQueueRef.current.length > 0) {
         const msg = messageQueueRef.current.shift();
         ws.send(JSON.stringify(msg));
@@ -43,6 +53,7 @@ export function useWebSocket(dispatch) {
         case 'room_created':
           dispatch({ type: 'SET_ROOM_CODE', payload: payload.code });
           dispatch({ type: 'SET_IS_HOST', payload: true });
+          sessionStorage.setItem('yappwithme_room', JSON.stringify({ code: payload.code, name: '' }));
           break;
 
         case 'room_joined':
@@ -98,6 +109,7 @@ export function useWebSocket(dispatch) {
         case 'session_ended':
           if (payload.players) dispatch({ type: 'SET_PLAYERS', payload: payload.players });
           dispatch({ type: 'SET_PHASE', payload: 'summary' });
+          sessionStorage.removeItem('yappwithme_room');
           break;
 
         case 'state_update':
@@ -136,6 +148,7 @@ export function useWebSocket(dispatch) {
   }, [dispatch]);
 
   useEffect(() => {
+    if (!dispatch) return;
     isMountedRef.current = true;
     connect();
 
@@ -147,7 +160,7 @@ export function useWebSocket(dispatch) {
         wsRef.current.close();
       }
     };
-  }, [connect]);
+  }, [connect, dispatch]);
 
   const send = useCallback((type, payload) => {
     const msg = { type, payload };
