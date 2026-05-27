@@ -1,5 +1,16 @@
 import { createContext, useContext, useReducer } from 'react';
 
+const PLAYER_GRADIENTS = [
+  { gradient: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)', accent: '#667eea' },
+  { gradient: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)', accent: '#f093fb' },
+  { gradient: 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)', accent: '#4facfe' },
+  { gradient: 'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)', accent: '#43e97b' },
+  { gradient: 'linear-gradient(135deg, #fa709a 0%, #fee140 100%)', accent: '#fa709a' },
+  { gradient: 'linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%)', accent: '#a18cd1' },
+  { gradient: 'linear-gradient(135deg, #fccb90 0%, #d57eeb 100%)', accent: '#d57eeb' },
+  { gradient: 'linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%)', accent: '#8ec5fc' },
+];
+
 const GameContext = createContext(null);
 
 const initialState = {
@@ -31,12 +42,14 @@ function gameReducer(state, action) {
       return { ...state, phase: action.payload };
 
     case 'ADD_PLAYER': {
+      const colorIdx = state.players.length % PLAYER_GRADIENTS.length;
       const newPlayer = {
         id: action.payload.id,
         name: action.payload.name.trim(),
         passesRemaining: 3,
         answersPerTier: { 1: 0, 2: 0, 3: 0 },
         questionsAnswered: [],
+        color: PLAYER_GRADIENTS[colorIdx],
       };
       return { ...state, players: [...state.players, newPlayer] };
     }

@@ -20,6 +20,10 @@ function PlayerStrip({ players, currentAnswererId, tier, showEndButton, onEndSes
           <div
             key={p.id}
             className={`${styles.player} ${p.id === currentAnswererId ? styles.active : ''}`}
+            style={p.id === currentAnswererId && p.color ? {
+              background: p.color.gradient,
+              border: `1px solid ${p.color.accent}`,
+            } : undefined}
           >
             <span className={styles.passDot} style={{ background: passColor(p.passesRemaining) }} />
             <span className={styles.name}>{p.name}</span>

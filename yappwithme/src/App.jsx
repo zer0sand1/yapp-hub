@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { GameProvider, useGameContext } from './context/GameContext';
 import { useDatabase } from './hooks/useDatabase';
 import ErrorBoundary from './components/ErrorBoundary';
@@ -13,11 +13,13 @@ import QuestionCard from './components/QuestionCard';
 import TierProgression from './components/TierProgression';
 import SessionSummary from './components/SessionSummary';
 import Lobby from './components/Lobby';
+import ConfirmModal from './components/ConfirmModal';
 import { useWebSocket } from './hooks/useWebSocket';
 
 function AppContent() {
   const { db, isReady, error: dbError, isRetrying, query, retry } = useDatabase();
   const { state, dispatch } = useGameContext();
+  const [showEndConfirm, setShowEndConfirm] = useState(false);
 
   useEffect(() => {
     if (isReady && db) {
@@ -108,7 +110,10 @@ function AppContent() {
   return (
     <>
       {!state.isOnline && <OfflineFallback />}
-      <BackgroundGradient tier={state.tier} />
+      <BackgroundGradient
+        tier={state.tier}
+        playerColor={state.phase === 'question' && currentPlayer?.color ? currentPlayer.color : null}
+      />
       {state.phase === 'landing' && <LandingScreen />}
       {state.phase === 'names' && <NameEntry />}
       {state.phase === 'lobby' && <Lobby send={send} />}
@@ -118,15 +123,7 @@ function AppContent() {
           currentAnswererId={state.currentAnswererId}
           tier={state.tier}
           showEndButton={!isRemote || state.isHost}
-          onEndSession={() => {
-            if (window.confirm('End the session?')) {
-              if (isRemote) {
-                send('end_session');
-              } else {
-                dispatch({ type: 'SET_PHASE', payload: 'summary' });
-              }
-            }
-          }}
+          onEndSession={() => setShowEndConfirm(true)}
         />
       )}
       {state.phase === 'number_pick' && state.questionsRemaining[state.tier]?.length > 0 && (
@@ -212,6 +209,7 @@ function AppContent() {
         <QuestionCard
           question={currentQuestion}
           playerName={currentPlayer.name}
+          playerColor={currentPlayer.color}
           passesRemaining={currentPlayer.passesRemaining}
           isCurrentPlayer={!isRemote || state.currentAnswererId === state.roomCode || true}
           onAnswered={() => {
@@ -301,6 +299,23 @@ function AppContent() {
           onExit={() => {
             dispatch({ type: 'RESET_GAME' });
           }}
+        />
+      )}
+      {showEndConfirm && (
+        <ConfirmModal
+          title="End the session?"
+          message="Everyone's progress will be shown in the summary."
+          confirmLabel="End Session"
+          cancelLabel="Keep Playing"
+          onConfirm={() => {
+            setShowEndConfirm(false);
+            if (isRemote) {
+              send('end_session');
+            } else {
+              dispatch({ type: 'SET_PHASE', payload: 'summary' });
+            }
+          }}
+          onCancel={() => setShowEndConfirm(false)}
         />
       )}
       {state.disconnected && (
