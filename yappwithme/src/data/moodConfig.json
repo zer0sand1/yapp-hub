@@ -1,0 +1,55 @@
+{
+  "moods": {
+    "reflective": {
+      "primary": "#667eea",
+      "secondary": "#764ba2",
+      "label": "Reflective"
+    },
+    "philosophical": {
+      "primary": "#667eea",
+      "secondary": "#764ba2",
+      "label": "Philosophical"
+    },
+    "playful": {
+      "primary": "#f093fb",
+      "secondary": "#f5576c",
+      "label": "Playful"
+    },
+    "romantic": {
+      "primary": "#f093fb",
+      "secondary": "#f5576c",
+      "label": "Romantic"
+    },
+    "vulnerable": {
+      "primary": "#11998e",
+      "secondary": "#38ef7d",
+      "label": "Vulnerable"
+    },
+    "conversational": {
+      "primary": "#11998e",
+      "secondary": "#38ef7d",
+      "label": "Conversational"
+    },
+    "nostalgic": {
+      "primary": "#a18cd1",
+      "secondary": "#fbc2eb",
+      "label": "Nostalgic"
+    },
+    "social": {
+      "primary": "#a18cd1",
+      "secondary": "#fbc2eb",
+      "label": "Social"
+    },
+    "joyful": {
+      "primary": "#eb3349",
+      "secondary": "#f45c43",
+      "label": "Joyful"
+    },
+    "curious": {
+      "primary": "#eb3349",
+      "secondary": "#f45c43",
+      "label": "Curious"
+    }
+  },
+  "default": "reflective"
+}

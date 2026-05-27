@@ -1,0 +1,26 @@
+{
+  "1": {
+    "name": "Getting to Know",
+    "label": "Tier 1",
+    "primary": "#E8793E",
+    "secondary": "#F5A97F",
+    "accent": "#FDBA74",
+    "description": "Warm, inviting, surface-level questions to break the ice"
+  },
+  "2": {
+    "name": "Getting Deep",
+    "label": "Tier 2",
+    "primary": "#5B8DEF",
+    "secondary": "#7C3AED",
+    "accent": "#A78BFA",
+    "description": "Personal questions that build connection"
+  },
+  "3": {
+    "name": "Getting Deeper",
+    "label": "Tier 3",
+    "primary": "#1E1B4B",
+    "secondary": "#312E81",
+    "accent": "#818CF8",
+    "description": "Intimate, vulnerable questions for deep bonds"
+  }
+}

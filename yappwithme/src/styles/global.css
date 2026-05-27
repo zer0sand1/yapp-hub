@@ -1,0 +1,59 @@
+:root {
+  --font-family: 'Comfortaa', cursive, sans-serif;
+  --transition-speed: 0.3s;
+  --transition-timing: ease;
+  --safe-area-top: env(safe-area-inset-top, 0px);
+  --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-area-left: env(safe-area-inset-left, 0px);
+  --safe-area-right: env(safe-area-inset-right, 0px);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  font-family: var(--font-family);
+  font-size: clamp(14px, 1.5vw, 18px);
+  overflow: hidden;
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  padding-top: var(--safe-area-top);
+  padding-bottom: var(--safe-area-bottom);
+  padding-left: var(--safe-area-left);
+  padding-right: var(--safe-area-right);
+}
+
+#root {
+  height: 100%;
+  width: 100%;
+}
+
+.tier-1 { color: var(--tier-1-accent); }
+.tier-2 { color: var(--tier-2-accent); }
+.tier-3 { color: var(--tier-3-accent); }
+
+@media (max-width: 768px) {
+  :root {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    font-size: 14px;
+  }
+  body {
+    -webkit-text-size-adjust: 100%;
+  }
+}

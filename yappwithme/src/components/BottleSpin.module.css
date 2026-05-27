@@ -1,0 +1,148 @@
+.container {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  padding: 2rem;
+}
+
+.heading {
+  font-family: var(--font-family);
+  font-size: 1.5rem;
+  color: #fff;
+  margin-bottom: 0.25rem;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.instruction {
+  font-family: var(--font-family);
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.5);
+  margin-bottom: 1.5rem;
+}
+
+.wheelContainer {
+  width: 220px;
+  margin-bottom: 2rem;
+}
+
+.window {
+  height: 200px;
+  overflow: hidden;
+  position: relative;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.highlightBar {
+  position: absolute;
+  top: 50%;
+  left: 10%;
+  right: 10%;
+  height: 64px;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  will-change: transform;
+  padding-top: 68px;
+}
+
+.nameItem {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--font-family);
+  font-size: 1.15rem;
+  color: rgba(255, 255, 255, 0.5);
+  width: 100%;
+  transition: color 0.3s, transform 0.3s;
+}
+
+.nameDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  flex-shrink: 0;
+}
+
+.winner {
+  color: #fff;
+  font-size: 1.4rem;
+  font-weight: 700;
+  transform: scale(1.15);
+}
+
+.nameItem.winner .nameDot {
+  background: var(--tier-accent, #fff);
+  box-shadow: 0 0 8px var(--tier-accent, #fff);
+}
+
+.spinButton {
+  padding: 0.85rem 3rem;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  font-family: var(--font-family);
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.spinButton:hover {
+  transform: scale(1.05);
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.spinButton:active {
+  transform: scale(0.95);
+}
+
+.result {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  animation: fadeInUp 0.4s ease;
+}
+
+.winnerName {
+  font-family: var(--font-family);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.autoSelectNote {
+  font-family: var(--font-family);
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.4);
+  margin-top: 0.5rem;
+}
+
+.waiting {
+  font-family: var(--font-family);
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}

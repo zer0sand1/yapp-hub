@@ -1,0 +1,7 @@
+CREATE TABLE IF NOT EXISTS questions (
+  id INTEGER PRIMARY KEY,
+  text TEXT NOT NULL,
+  mood TEXT,
+  tier INTEGER NOT NULL,
+  tier_number INTEGER NOT NULL
+);

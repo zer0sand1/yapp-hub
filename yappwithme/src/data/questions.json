@@ -1,0 +1,2683 @@
+[
+  {
+    "id": 1,
+    "text": "What is the smallest thing for which you are grateful?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 1
+  },
+  {
+    "id": 2,
+    "text": "Who has had the most positive impact on your life?",
+    "mood": "philosophical",
+    "tier": 2,
+    "tierNumber": 2
+  },
+  {
+    "id": 3,
+    "text": "If you could use a time machine, would you rather have one that only goes back in time or only goes forward?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 3
+  },
+  {
+    "id": 4,
+    "text": "If you got a promotion, a job, a college acceptance, an accolade/award, or just generally accomplished something major, who is the first person you'd tell and how do you think they'd react?",
+    "mood": "conversational",
+    "tier": 1,
+    "tierNumber": 1
+  },
+  {
+    "id": 5,
+    "text": "If you were an inanimate object, what would you be and why?",
+    "mood": "curious",
+    "tier": 2,
+    "tierNumber": 4
+  },
+  {
+    "id": 6,
+    "text": "Where do you wish you had grown up?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 5
+  },
+  {
+    "id": 7,
+    "text": "If you could be good at any profession without having to receive the accompanying education or trade experience, which would you choose?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 6
+  },
+  {
+    "id": 8,
+    "text": "What is something you're terrible at but wish you could do well?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 7
+  },
+  {
+    "id": 9,
+    "text": "What is the quality you admire the most in the person you dislike the most?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 8
+  },
+  {
+    "id": 10,
+    "text": "What was the most recent thing that made you cry?",
+    "mood": "vulnerable",
+    "tier": 3,
+    "tierNumber": 1
+  },
+  {
+    "id": 11,
+    "text": "What are the books/movies/games that never get old and always make you feel better when you get down?",
+    "mood": "nostalgic",
+    "tier": 2,
+    "tierNumber": 9
+  },
+  {
+    "id": 12,
+    "text": "What is the most trivial thing about which you have a strong opinion?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 10
+  },
+  {
+    "id": 13,
+    "text": "If you could be any mythical creature, what would you be and why?",
+    "mood": "curious",
+    "tier": 2,
+    "tierNumber": 11
+  },
+  {
+    "id": 14,
+    "text": "If you’ve had more than one job, which job taught you the most?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 12
+  },
+  {
+    "id": 15,
+    "text": "If you could change one thing about yourself physically, what would you change?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 13
+  },
+  {
+    "id": 16,
+    "text": "What single event or decision do you think most affected the rest of your life? Was there a turning point in your life?",
+    "mood": "philosophical",
+    "tier": 2,
+    "tierNumber": 14
+  },
+  {
+    "id": 17,
+    "text": "What is the one thing you've made that you're the most proud of?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 15
+  },
+  {
+    "id": 18,
+    "text": "Some historical figures have epithets attached to their names, like The Mad or The Wise. What would you like yours to be?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 16
+  },
+  {
+    "id": 19,
+    "text": "What was the best year of your life? The worst?",
+    "mood": "joyful",
+    "tier": 3,
+    "tierNumber": 2
+  },
+  {
+    "id": 20,
+    "text": "What one thing, whether it's something you did or something you made or something you caused to happen, would you like to be remembered by?",
+    "mood": "nostalgic",
+    "tier": 2,
+    "tierNumber": 17
+  },
+  {
+    "id": 21,
+    "text": "What has been the biggest change of heart you've had? Have you ever started off on one side of an issue and wound up on the other? What influenced that change?",
+    "mood": "romantic",
+    "tier": 2,
+    "tierNumber": 18
+  },
+  {
+    "id": 22,
+    "text": "What is your biggest non-academic, non work-related accomplishment?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 19
+  },
+  {
+    "id": 23,
+    "text": "What is your biggest academic or work-related accomplishment?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 20
+  },
+  {
+    "id": 24,
+    "text": "What is something you've done/felt/seen/etc. that you wish you could experience again for the first time?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 21
+  },
+  {
+    "id": 25,
+    "text": "If you could erase one thing or event from your memory, what would you choose?",
+    "mood": "nostalgic",
+    "tier": 2,
+    "tierNumber": 22
+  },
+  {
+    "id": 26,
+    "text": "Is there something about you that people assume because of your appearance or demeanour? What is a trait or preference you have that people don't expect you to have?",
+    "mood": "social",
+    "tier": 1,
+    "tierNumber": 2
+  },
+  {
+    "id": 27,
+    "text": "If you were a character in a movie, book, or television show, what genre would you live in?",
+    "mood": "curious",
+    "tier": 2,
+    "tierNumber": 23
+  },
+  {
+    "id": 28,
+    "text": "What is the hardest way you’ve learned an important lesson?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 24
+  },
+  {
+    "id": 29,
+    "text": "What cliché do you think is bullshit? What cliché do you think holds truth?",
+    "mood": "philosophical",
+    "tier": 2,
+    "tierNumber": 25
+  },
+  {
+    "id": 30,
+    "text": "What do you fear, despite having no real reason to do so? Basically, what is an irrational fear you have?",
+    "mood": "vulnerable",
+    "tier": 3,
+    "tierNumber": 3
+  },
+  {
+    "id": 31,
+    "text": "Imagine that you could choose when and how you die. At what age would you like to die (no maximum here) and how would you like to go?",
+    "mood": "curious",
+    "tier": 2,
+    "tierNumber": 26
+  },
+  {
+    "id": 32,
+    "text": "What character archetype is closest to your personality?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 27
+  },
+  {
+    "id": 33,
+    "text": "What was the happiest moment of your life so far?",
+    "mood": "philosophical",
+    "tier": 2,
+    "tierNumber": 28
+  },
+  {
+    "id": 34,
+    "text": "What is one childhood memory that you remember especially well?",
+    "mood": "nostalgic",
+    "tier": 2,
+    "tierNumber": 29
+  },
+  {
+    "id": 35,
+    "text": "Is there a song/movie/food/etc. that strongly reminds you of someone whenever you experience it? Who does it remind you of?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 30
+  },
+  {
+    "id": 36,
+    "text": "What is your ideal birthday? Not the date, but rather your ideal way to spend the day.",
+    "mood": "romantic",
+    "tier": 2,
+    "tierNumber": 31
+  },
+  {
+    "id": 37,
+    "text": "Are there any smells that bring back memories for you? What are they, and what memories do they elicit?",
+    "mood": "nostalgic",
+    "tier": 2,
+    "tierNumber": 32
+  },
+  {
+    "id": 38,
+    "text": "What is the closest you've ever come to dying?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 33
+  },
+  {
+    "id": 39,
+    "text": "Do you have a personal mantra? If so, what is it?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 34
+  },
+  {
+    "id": 40,
+    "text": "What is the most memorable meal you've ever had? (It can be good or bad.) What made it so memorable?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 35
+  },
+  {
+    "id": 41,
+    "text": "What's the worst advice you've ever been given?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 36
+  },
+  {
+    "id": 42,
+    "text": "In what ways do you benefit the world?",
+    "mood": "philosophical",
+    "tier": 2,
+    "tierNumber": 37
+  },
+  {
+    "id": 43,
+    "text": "What fact about yourself took you the longest to understand or accept?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 38
+  },
+  {
+    "id": 44,
+    "text": "What is your least popular or most controversial opinion?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 39
+  },
+  {
+    "id": 45,
+    "text": "If you could live in another time period but stay in the same place you live now, when would you want to live?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 40
+  },
+  {
+    "id": 46,
+    "text": "Do you have any conspiracy theories? If so, what are they?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 41
+  },
+  {
+    "id": 47,
+    "text": "What is the \"strangest\" thing you believe in? Do you believe in the supernatural? Heaven, angels, ghosts? Luck, fate, magic? Mind reading, lizard people, the Illuminati? Where do you draw the line of belief and disbelief?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 42
+  },
+  {
+    "id": 48,
+    "text": "What fictional character do you most relate to?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 43
+  },
+  {
+    "id": 49,
+    "text": "What have you been meaning to do but haven't yet done? Why haven't you done it?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 44
+  },
+  {
+    "id": 50,
+    "text": "Let's say that regardless of what job you have, you'll make $100,000 a year (£78,000; €90,000), enough to live comfortably without having to worry about expenses. What job would you choose to have if money were no object?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 45
+  },
+  {
+    "id": 51,
+    "text": "What do you get the most compliments about?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 46
+  },
+  {
+    "id": 52,
+    "text": "Have you ever had an epiphany? What was it about, and what sparked the realization?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 47
+  },
+  {
+    "id": 53,
+    "text": "What is the most important quality you look for in a friend? A romantic partner?",
+    "mood": "romantic",
+    "tier": 2,
+    "tierNumber": 48
+  },
+  {
+    "id": 54,
+    "text": "What is a childhood habit or preference that you'll never outgrow?",
+    "mood": "nostalgic",
+    "tier": 2,
+    "tierNumber": 49
+  },
+  {
+    "id": 55,
+    "text": "What is your favorite word and why?",
+    "mood": "joyful",
+    "tier": 3,
+    "tierNumber": 4
+  },
+  {
+    "id": 56,
+    "text": "Which of your flaws are you most ashamed of?",
+    "mood": "vulnerable",
+    "tier": 3,
+    "tierNumber": 5
+  },
+  {
+    "id": 57,
+    "text": "What is the most ordinary-seeming thing that you find fascinating?",
+    "mood": "curious",
+    "tier": 2,
+    "tierNumber": 50
+  },
+  {
+    "id": 58,
+    "text": "What lesson have you had to learn again and again?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 51
+  },
+  {
+    "id": 59,
+    "text": "What was your favorite thing about the place you grew up?",
+    "mood": "joyful",
+    "tier": 3,
+    "tierNumber": 6
+  },
+  {
+    "id": 60,
+    "text": "What scientific or technological advance blows your mind? Is there any technology that seems so futuristic and advanced you're surprised it actually exists?",
+    "mood": "philosophical",
+    "tier": 2,
+    "tierNumber": 52
+  },
+  {
+    "id": 61,
+    "text": "If you could ask your future self one thing, what would it be?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 53
+  },
+  {
+    "id": 62,
+    "text": "What is something that gets more interesting the more you learn about it?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 54
+  },
+  {
+    "id": 63,
+    "text": "What would you title your memoir?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 55
+  },
+  {
+    "id": 64,
+    "text": "What was the hardest decision you've ever made?",
+    "mood": "vulnerable",
+    "tier": 3,
+    "tierNumber": 7
+  },
+  {
+    "id": 65,
+    "text": "What word would your best friend use to describe you? Your parents? Your significant other (if applicable)?",
+    "mood": "social",
+    "tier": 2,
+    "tierNumber": 56
+  },
+  {
+    "id": 66,
+    "text": "For what would you most like to become famous?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 57
+  },
+  {
+    "id": 67,
+    "text": "How would you summarize your life so far in one sentence?",
+    "mood": "curious",
+    "tier": 2,
+    "tierNumber": 58
+  },
+  {
+    "id": 68,
+    "text": "You're old and on your deathbed. With your last breath, you may deliver your last words to anyone you know. What do you say and who do you say it to?",
+    "mood": "nostalgic",
+    "tier": 3,
+    "tierNumber": 8
+  },
+  {
+    "id": 69,
+    "text": "If seasons never changed, which would you most like to live in eternally?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 59
+  },
+  {
+    "id": 70,
+    "text": "What is the best advice you've ever received?",
+    "mood": "joyful",
+    "tier": 3,
+    "tierNumber": 9
+  },
+  {
+    "id": 71,
+    "text": "You have one year to live: how do you spend it?",
+    "mood": "curious",
+    "tier": 2,
+    "tierNumber": 60
+  },
+  {
+    "id": 72,
+    "text": "Think of the best teacher you've ever had. What did they teach, and what made them so special?",
+    "mood": "joyful",
+    "tier": 3,
+    "tierNumber": 10
+  },
+  {
+    "id": 73,
+    "text": "What is something you never thought you'd be able to do, until you actually did it?",
+    "mood": "philosophical",
+    "tier": 2,
+    "tierNumber": 61
+  },
+  {
+    "id": 74,
+    "text": "If you could go back and relive one day in your life without changing anything about it, which day would you revisit?",
+    "mood": "philosophical",
+    "tier": 2,
+    "tierNumber": 62
+  },
+  {
+    "id": 75,
+    "text": "If you had the power to completely eradicate one disease, which would you choose to abolish?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 63
+  },
+  {
+    "id": 76,
+    "text": "If you had the power to completely solve one social or political issue affecting the world today, which would you choose?",
+    "mood": "social",
+    "tier": 1,
+    "tierNumber": 3
+  },
+  {
+    "id": 77,
+    "text": "What was the scariest moment of your life thus far?",
+    "mood": "philosophical",
+    "tier": 2,
+    "tierNumber": 64
+  },
+  {
+    "id": 78,
+    "text": "If you lived in a colonial or Medieval village, what would your job be?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 65
+  },
+  {
+    "id": 79,
+    "text": "Have you ever desired or longed for something, but once you got it, discovered it was overrated?",
+    "mood": "curious",
+    "tier": 2,
+    "tierNumber": 66
+  },
+  {
+    "id": 80,
+    "text": "What is something you've done that you recommend everyone do before they die?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 67
+  },
+  {
+    "id": 81,
+    "text": "What do you know isn't real, but want badly for it to exist?",
+    "mood": "philosophical",
+    "tier": 2,
+    "tierNumber": 68
+  },
+  {
+    "id": 82,
+    "text": "What is the greatest physical pain you've ever felt?",
+    "mood": "joyful",
+    "tier": 3,
+    "tierNumber": 11
+  },
+  {
+    "id": 83,
+    "text": "What is something you don't realize is weird until you really think about it?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 69
+  },
+  {
+    "id": 84,
+    "text": "Can you tell me a joke?",
+    "mood": "playful",
+    "tier": 1,
+    "tierNumber": 4
+  },
+  {
+    "id": 85,
+    "text": "Is there something you wish everybody knew about you without you having to tell them?",
+    "mood": "conversational",
+    "tier": 1,
+    "tierNumber": 5
+  },
+  {
+    "id": 86,
+    "text": "What trait do you admire in others but don't possess yourself?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 70
+  },
+  {
+    "id": 87,
+    "text": "What question do you most hate being asked?",
+    "mood": "curious",
+    "tier": 2,
+    "tierNumber": 71
+  },
+  {
+    "id": 88,
+    "text": "What is something other people admire about you?",
+    "mood": "social",
+    "tier": 1,
+    "tierNumber": 6
+  },
+  {
+    "id": 89,
+    "text": "What's the best outcome of a complete accident you've experienced in your life?",
+    "mood": "joyful",
+    "tier": 3,
+    "tierNumber": 12
+  },
+  {
+    "id": 90,
+    "text": "Have you ever gotten the giggles in an inappropriate place? Where was it?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 72
+  },
+  {
+    "id": 91,
+    "text": "What's the best lesson you've learned from a difficult situation?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 73
+  },
+  {
+    "id": 92,
+    "text": "What do you think \"success\" means? How do you define it in your own life?",
+    "mood": "philosophical",
+    "tier": 2,
+    "tierNumber": 74
+  },
+  {
+    "id": 93,
+    "text": "What's your favorite article of clothing you own? Where did you get it? How long have you had it?",
+    "mood": "joyful",
+    "tier": 3,
+    "tierNumber": 13
+  },
+  {
+    "id": 94,
+    "text": "What's something you wish you enjoyed but never can seem to?",
+    "mood": "joyful",
+    "tier": 3,
+    "tierNumber": 14
+  },
+  {
+    "id": 95,
+    "text": "If you could play any instrument or learn any language in two hours, which would you choose and how would you use your talent?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 75
+  },
+  {
+    "id": 96,
+    "text": "Have you ever challenged or questioned a belief you held for a long time? What prompted it and what was the result?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 76
+  },
+  {
+    "id": 97,
+    "text": "What, if anything, is too serious to be joked about?",
+    "mood": "playful",
+    "tier": 1,
+    "tierNumber": 7
+  },
+  {
+    "id": 98,
+    "text": "What's the coolest project you've ever worked on?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 77
+  },
+  {
+    "id": 99,
+    "text": "Are you currently pursuing what makes you happy? Why or why not?",
+    "mood": "curious",
+    "tier": 2,
+    "tierNumber": 78
+  },
+  {
+    "id": 100,
+    "text": "What did you know was a mistake as soon as you decided to do it, and why did you go through with it anyway?",
+    "mood": "curious",
+    "tier": 2,
+    "tierNumber": 79
+  },
+  {
+    "id": 101,
+    "text": "In what ways are you stubborn?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 80
+  },
+  {
+    "id": 102,
+    "text": "What's a brief summary of your outlook on life?",
+    "mood": "philosophical",
+    "tier": 2,
+    "tierNumber": 81
+  },
+  {
+    "id": 103,
+    "text": "What are you most likely to be arrested for (even if you don't do anything illegal—what crime do you think you're most likely to commit)?",
+    "mood": "philosophical",
+    "tier": 2,
+    "tierNumber": 82
+  },
+  {
+    "id": 104,
+    "text": "Think of your biggest regret. If you could go back in time and make a decision to keep it from happening, would you?",
+    "mood": "philosophical",
+    "tier": 3,
+    "tierNumber": 15
+  },
+  {
+    "id": 105,
+    "text": "If you could be any animal, what would you be and why?",
+    "mood": "curious",
+    "tier": 2,
+    "tierNumber": 83
+  },
+  {
+    "id": 106,
+    "text": "What is the worst thing about the place you live?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 84
+  },
+  {
+    "id": 107,
+    "text": "What is the best thing about the place you live?",
+    "mood": "joyful",
+    "tier": 3,
+    "tierNumber": 16
+  },
+  {
+    "id": 108,
+    "text": "Does anybody beside yourself know your deepest secret? Do you ever intend to tell anyone?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 85
+  },
+  {
+    "id": 109,
+    "text": "What is one small change you made in your life that had a much bigger impact that you anticipated?",
+    "mood": "philosophical",
+    "tier": 2,
+    "tierNumber": 86
+  },
+  {
+    "id": 110,
+    "text": "What historical event would you most like to have experienced?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 87
+  },
+  {
+    "id": 111,
+    "text": "Do you believe in fate, the idea that \"whatever is meant to happen will happen\"? Or do you believe more in a universe governed mainly by chaos and the unknown?",
+    "mood": "conversational",
+    "tier": 2,
+    "tierNumber": 88
+  },
+  {
+    "id": 112,
+    "text": "What experience are you most proud of yourself for making it through?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 89
+  },
+  {
+    "id": 113,
+    "text": "In a \"Freaky Friday\" situation where you woke up in someone else's body, who would you like to be for a day and have them inhabit your body?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 90
+  },
+  {
+    "id": 114,
+    "text": "What's a quirk of yours that few people know about?",
+    "mood": "social",
+    "tier": 1,
+    "tierNumber": 8
+  },
+  {
+    "id": 115,
+    "text": "What's the craziest thing you've ever done?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 91
+  },
+  {
+    "id": 116,
+    "text": "Are you currently holding a grudge against anyone or anything?",
+    "mood": "nostalgic",
+    "tier": 2,
+    "tierNumber": 92
+  },
+  {
+    "id": 117,
+    "text": "What small thing annoys you to an irrational degree?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 93
+  },
+  {
+    "id": 118,
+    "text": "Have you gone through any phases in your life? What is the most notable one?",
+    "mood": "philosophical",
+    "tier": 2,
+    "tierNumber": 94
+  },
+  {
+    "id": 119,
+    "text": "What historical figure do you most admire and why?",
+    "mood": "curious",
+    "tier": 2,
+    "tierNumber": 95
+  },
+  {
+    "id": 120,
+    "text": "Was there ever a moment when you thought you were going to die?",
+    "mood": "philosophical",
+    "tier": 2,
+    "tierNumber": 96
+  },
+  {
+    "id": 121,
+    "text": "What was the best opportunity you ever received?",
+    "mood": "joyful",
+    "tier": 3,
+    "tierNumber": 17
+  },
+  {
+    "id": 122,
+    "text": "What always makes you nostalgic?",
+    "mood": "nostalgic",
+    "tier": 2,
+    "tierNumber": 97
+  },
+  {
+    "id": 123,
+    "text": "What would you like to accomplish before the year is over?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 98
+  },
+  {
+    "id": 124,
+    "text": "Have you ever been offered a good opportunity but refused? What was the situation?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 99
+  },
+  {
+    "id": 125,
+    "text": "Would you prefer your family to be smaller or larger than it is now, or neither? Do you wish you were more involved with your extended family?",
+    "mood": "social",
+    "tier": 2,
+    "tierNumber": 100
+  },
+  {
+    "id": 126,
+    "text": "What is something you're hypocritical about; something you believe but have a hard time sticking to in practice?",
+    "mood": "vulnerable",
+    "tier": 3,
+    "tierNumber": 18
+  },
+  {
+    "id": 127,
+    "text": "Has anyone close to you ever died? Was there anything that helped you to move past their death?",
+    "mood": "nostalgic",
+    "tier": 3,
+    "tierNumber": 19
+  },
+  {
+    "id": 128,
+    "text": "What is something you're inherently bad at, no matter how hard you try to improve?",
+    "mood": "vulnerable",
+    "tier": 3,
+    "tierNumber": 20
+  },
+  {
+    "id": 129,
+    "text": "Do you have any inherent talents?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 101
+  },
+  {
+    "id": 130,
+    "text": "What small, insignificant thing gives you joy?",
+    "mood": "joyful",
+    "tier": 3,
+    "tierNumber": 21
+  },
+  {
+    "id": 131,
+    "text": "If you could live anywhere in the world in any kind of domicile, and money was no object, where would you live and what would your dwelling be like?",
+    "mood": "philosophical",
+    "tier": 2,
+    "tierNumber": 102
+  },
+  {
+    "id": 132,
+    "text": "What is one thing you've done/seen/eaten/etc. that turned out to be really good, even though you initially didn't expect it to be?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 103
+  },
+  {
+    "id": 133,
+    "text": "In the movie Inside Out, each person has a set of \"core memories\" that define who they are and how they behave. What's one of yours?",
+    "mood": "nostalgic",
+    "tier": 2,
+    "tierNumber": 104
+  },
+  {
+    "id": 134,
+    "text": "What is the biggest mistake you've made that actually turned out alright?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 105
+  },
+  {
+    "id": 135,
+    "text": "What's the best decision you've ever made?",
+    "mood": "joyful",
+    "tier": 3,
+    "tierNumber": 22
+  },
+  {
+    "id": 136,
+    "text": "When you're sick, what are some things you eat/drink/watch/etc. to be comfortable?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 106
+  },
+  {
+    "id": 137,
+    "text": "What are some core principles you have that you'll never give up or change?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 107
+  },
+  {
+    "id": 138,
+    "text": "Have you ever invented something? It doesn't have to be a traditional product either, it can be creating a new dish, coining a term.",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 108
+  },
+  {
+    "id": 139,
+    "text": "What cause do you strongly support, even though it wouldn't directly benefit you?",
+    "mood": "social",
+    "tier": 1,
+    "tierNumber": 9
+  },
+  {
+    "id": 140,
+    "text": "What book, movie, film, or video game had the best ending?",
+    "mood": "joyful",
+    "tier": 3,
+    "tierNumber": 23
+  },
+  {
+    "id": 141,
+    "text": "You have enough money to make a sizeable charitable donation—to which charity do you donate it and why? Or, if you choose not to go through a charity, how would you spend this money in a philanthropic way?",
+    "mood": "curious",
+    "tier": 2,
+    "tierNumber": 109
+  },
+  {
+    "id": 142,
+    "text": "What is something weird you do that you wonder if other people do as well?",
+    "mood": "social",
+    "tier": 1,
+    "tierNumber": 10
+  },
+  {
+    "id": 143,
+    "text": "Suddenly you're in a horror film, running from a masked murderer. Your only companion is the last person you texted, and your only weapon is whatever is currently closest to your left hand. What is the movie like and do you think you could survive?",
+    "mood": "philosophical",
+    "tier": 2,
+    "tierNumber": 110
+  },
+  {
+    "id": 144,
+    "text": "What is one thing you're tired of telling/explaining to people?",
+    "mood": "conversational",
+    "tier": 1,
+    "tierNumber": 11
+  },
+  {
+    "id": 145,
+    "text": "What embarrassing memory will forever be burned into your mind?",
+    "mood": "vulnerable",
+    "tier": 3,
+    "tierNumber": 24
+  },
+  {
+    "id": 146,
+    "text": "What was the busiest day of your life thus far?",
+    "mood": "philosophical",
+    "tier": 2,
+    "tierNumber": 111
+  },
+  {
+    "id": 147,
+    "text": "What was the greatest day of your life thus far?",
+    "mood": "joyful",
+    "tier": 3,
+    "tierNumber": 25
+  },
+  {
+    "id": 148,
+    "text": "What was the worst day of your life thus far?",
+    "mood": "philosophical",
+    "tier": 2,
+    "tierNumber": 112
+  },
+  {
+    "id": 149,
+    "text": "What is one thing you're good at that people don't expect?",
+    "mood": "social",
+    "tier": 1,
+    "tierNumber": 12
+  },
+  {
+    "id": 150,
+    "text": "In what way do you differ most from your parents?",
+    "mood": "social",
+    "tier": 1,
+    "tierNumber": 13
+  },
+  {
+    "id": 151,
+    "text": "In what way do you differ most from your best friend?",
+    "mood": "joyful",
+    "tier": 3,
+    "tierNumber": 26
+  },
+  {
+    "id": 152,
+    "text": "What stereotype are you most like?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 113
+  },
+  {
+    "id": 153,
+    "text": "What is one thing you're proud you haven't done?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 114
+  },
+  {
+    "id": 154,
+    "text": "What is something that's difficult for you but easy for most other people?",
+    "mood": "vulnerable",
+    "tier": 3,
+    "tierNumber": 27
+  },
+  {
+    "id": 155,
+    "text": "What is something that's easy for you but difficult for most other people?",
+    "mood": "vulnerable",
+    "tier": 3,
+    "tierNumber": 28
+  },
+  {
+    "id": 156,
+    "text": "What are you glad you learned as a child?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 115
+  },
+  {
+    "id": 157,
+    "text": "If you could know either when you die or how, which would you choose, if either?",
+    "mood": "curious",
+    "tier": 2,
+    "tierNumber": 116
+  },
+  {
+    "id": 158,
+    "text": "What is something you had to learn the hard way?",
+    "mood": "vulnerable",
+    "tier": 3,
+    "tierNumber": 29
+  },
+  {
+    "id": 159,
+    "text": "What is something you want but will never have?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 117
+  },
+  {
+    "id": 160,
+    "text": "If you could know for certain the answer to any question, what would that question be?",
+    "mood": "curious",
+    "tier": 2,
+    "tierNumber": 118
+  },
+  {
+    "id": 161,
+    "text": "What is a quote that speaks to you, and why do you like it?",
+    "mood": "curious",
+    "tier": 2,
+    "tierNumber": 119
+  },
+  {
+    "id": 162,
+    "text": "What advice do you wish you'd received earlier?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 120
+  },
+  {
+    "id": 163,
+    "text": "What was the hardest time of your life, and how did you make it through?",
+    "mood": "vulnerable",
+    "tier": 3,
+    "tierNumber": 30
+  },
+  {
+    "id": 164,
+    "text": "What is the best compliment you've ever received?",
+    "mood": "joyful",
+    "tier": 3,
+    "tierNumber": 31
+  },
+  {
+    "id": 165,
+    "text": "What character trait instantly makes you respect someone?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 121
+  },
+  {
+    "id": 166,
+    "text": "What is the best compliment you've ever given someone?",
+    "mood": "joyful",
+    "tier": 3,
+    "tierNumber": 32
+  },
+  {
+    "id": 167,
+    "text": "What is a fear you've faced and how did you face it?",
+    "mood": "vulnerable",
+    "tier": 3,
+    "tierNumber": 33
+  },
+  {
+    "id": 168,
+    "text": "What is an \"everyday evil\" you experience often? Something banal but deeply unfair.",
+    "mood": "philosophical",
+    "tier": 2,
+    "tierNumber": 122
+  },
+  {
+    "id": 169,
+    "text": "What person you know do you look up to most and why?",
+    "mood": "curious",
+    "tier": 2,
+    "tierNumber": 123
+  },
+  {
+    "id": 170,
+    "text": "Has anyone ever saved your life? Have you ever saved someone else’s?",
+    "mood": "philosophical",
+    "tier": 2,
+    "tierNumber": 124
+  },
+  {
+    "id": 171,
+    "text": "What expensive thing is absolutely worth the money?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 125
+  },
+  {
+    "id": 172,
+    "text": "If you could change your name (first, last, middle, or any combination of the three), what would you change it to and why?",
+    "mood": "curious",
+    "tier": 2,
+    "tierNumber": 126
+  },
+  {
+    "id": 173,
+    "text": "What historical figure would you most like to sit and have a conversation with over tea?",
+    "mood": "conversational",
+    "tier": 1,
+    "tierNumber": 14
+  },
+  {
+    "id": 174,
+    "text": "Who do you wish was still alive?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 127
+  },
+  {
+    "id": 175,
+    "text": "Is there anything you can recite from memory?",
+    "mood": "nostalgic",
+    "tier": 2,
+    "tierNumber": 128
+  },
+  {
+    "id": 176,
+    "text": "How has your year been going?",
+    "mood": "curious",
+    "tier": 2,
+    "tierNumber": 129
+  },
+  {
+    "id": 177,
+    "text": "How long is your ideal lifespan? Would you want to live to 200? 500? 1,000?",
+    "mood": "curious",
+    "tier": 2,
+    "tierNumber": 130
+  },
+  {
+    "id": 178,
+    "text": "How are you? No, really. How are you really? Now, today, at this moment?",
+    "mood": "curious",
+    "tier": 2,
+    "tierNumber": 131
+  },
+  {
+    "id": 179,
+    "text": "What were you severely underprepared for?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 132
+  },
+  {
+    "id": 180,
+    "text": "What's the most selfish thing you've done?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 133
+  },
+  {
+    "id": 181,
+    "text": "What's the most selfless thing you've done?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 134
+  },
+  {
+    "id": 182,
+    "text": "If you could live in any fictional world, where would it be and why?",
+    "mood": "curious",
+    "tier": 2,
+    "tierNumber": 135
+  },
+  {
+    "id": 183,
+    "text": "What is your least favorite question to answer?",
+    "mood": "joyful",
+    "tier": 3,
+    "tierNumber": 34
+  },
+  {
+    "id": 184,
+    "text": "What is the biggest punishment you've ever received? Getting grounded, disciplinary file, prison?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 136
+  },
+  {
+    "id": 185,
+    "text": "What about yourself is completely different from what you were like 10 years ago?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 137
+  },
+  {
+    "id": 186,
+    "text": "What about yourself hasn't changed in the last 10 years?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 138
+  },
+  {
+    "id": 187,
+    "text": "If you could erase one memory from your mind, what would it be and why?",
+    "mood": "nostalgic",
+    "tier": 2,
+    "tierNumber": 139
+  },
+  {
+    "id": 188,
+    "text": "What wouldn't you do for someone you love?",
+    "mood": "joyful",
+    "tier": 3,
+    "tierNumber": 35
+  },
+  {
+    "id": 189,
+    "text": "If you could enhance one of your senses twofold (e.g. your hearing would be twice as good as it is now), which would you choose to enhance?",
+    "mood": "nostalgic",
+    "tier": 2,
+    "tierNumber": 140
+  },
+  {
+    "id": 190,
+    "text": "What's the best gift you've ever received? Who gave it to you?",
+    "mood": "joyful",
+    "tier": 3,
+    "tierNumber": 36
+  },
+  {
+    "id": 191,
+    "text": "What's the best gift you've ever given? Who did you give it to?",
+    "mood": "joyful",
+    "tier": 3,
+    "tierNumber": 37
+  },
+  {
+    "id": 192,
+    "text": "What changed the way you see the world?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 141
+  },
+  {
+    "id": 193,
+    "text": "If you died today, what would be your biggest regret?",
+    "mood": "reflective",
+    "tier": 3,
+    "tierNumber": 38
+  },
+  {
+    "id": 194,
+    "text": "What is a completely rational, justified fear that you have?",
+    "mood": "vulnerable",
+    "tier": 3,
+    "tierNumber": 39
+  },
+  {
+    "id": 195,
+    "text": "What is something you love that most people hate?",
+    "mood": "joyful",
+    "tier": 3,
+    "tierNumber": 40
+  },
+  {
+    "id": 196,
+    "text": "What is something you hate that most people love?",
+    "mood": "joyful",
+    "tier": 3,
+    "tierNumber": 41
+  },
+  {
+    "id": 197,
+    "text": "What do you wish was possible?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 142
+  },
+  {
+    "id": 198,
+    "text": "Who was the last person you called, and what did you talk about?",
+    "mood": "conversational",
+    "tier": 1,
+    "tierNumber": 15
+  },
+  {
+    "id": 199,
+    "text": "What will never cease to make you smile?",
+    "mood": "joyful",
+    "tier": 3,
+    "tierNumber": 42
+  },
+  {
+    "id": 200,
+    "text": "What will always be funny to you?",
+    "mood": "playful",
+    "tier": 1,
+    "tierNumber": 16
+  },
+  {
+    "id": 201,
+    "text": "What is something that happened to you, despite the odds being stacked against you?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 143
+  },
+  {
+    "id": 202,
+    "text": "If you were a superhero, what would be your name, costume, and catchphrase? Who would you fight?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 144
+  },
+  {
+    "id": 203,
+    "text": "What was the last song that got stuck in your head?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 145
+  },
+  {
+    "id": 204,
+    "text": "What is the worst thing you’ve ever smelled?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 146
+  },
+  {
+    "id": 205,
+    "text": "Assume that god exists. For our purposes, he created the universe and has witnessed everything that has happened since. He also has control over everyone's lives and destinies. Once a millennium, he appears to somebody in his human form and will answer one question with absolute truth. He has chosen you. What do you ask him?",
+    "mood": "philosophical",
+    "tier": 2,
+    "tierNumber": 147
+  },
+  {
+    "id": 206,
+    "text": "If you could have any superpower for just one day, but you get to choose the superpower and when you activate it, what would you choose and when would you use it?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 148
+  },
+  {
+    "id": 207,
+    "text": "In what way have you experienced the saying, \"You don't know what you have until you lose it\"?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 149
+  },
+  {
+    "id": 208,
+    "text": "Someone you love will die at the end of today. Only you know this; they don't. How do you spend your last day with them and when do you tell them that they're going to die, if ever?",
+    "mood": "joyful",
+    "tier": 3,
+    "tierNumber": 43
+  },
+  {
+    "id": 209,
+    "text": "What do you wish you remembered better?",
+    "mood": "nostalgic",
+    "tier": 2,
+    "tierNumber": 150
+  },
+  {
+    "id": 210,
+    "text": "Who is the single best person you have ever met? What makes them the best?",
+    "mood": "joyful",
+    "tier": 3,
+    "tierNumber": 44
+  },
+  {
+    "id": 211,
+    "text": "What is something you know is going to happen, but hasn't yet?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 151
+  },
+  {
+    "id": 212,
+    "text": "Have you ever gotten a \"hunch\" about something that turned out to be true?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 152
+  },
+  {
+    "id": 213,
+    "text": "What is the most dangerous thing you've ever done, and why did you do it?",
+    "mood": "curious",
+    "tier": 2,
+    "tierNumber": 153
+  },
+  {
+    "id": 214,
+    "text": "What do you think is worth dying for, if anything?",
+    "mood": "philosophical",
+    "tier": 2,
+    "tierNumber": 154
+  },
+  {
+    "id": 215,
+    "text": "Is there anything you have vowed never to do?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 155
+  },
+  {
+    "id": 216,
+    "text": "Under what circumstances do you think you could kill someone, if any?",
+    "mood": "philosophical",
+    "tier": 2,
+    "tierNumber": 156
+  },
+  {
+    "id": 217,
+    "text": "What's your favorite memory with your best friend?",
+    "mood": "joyful",
+    "tier": 3,
+    "tierNumber": 45
+  },
+  {
+    "id": 218,
+    "text": "What is a profession you admire but could never be a part of?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 157
+  },
+  {
+    "id": 219,
+    "text": "What is something you enjoyed doing but would never do again?",
+    "mood": "joyful",
+    "tier": 3,
+    "tierNumber": 46
+  },
+  {
+    "id": 220,
+    "text": "What object best defines who you are?",
+    "mood": "joyful",
+    "tier": 3,
+    "tierNumber": 47
+  },
+  {
+    "id": 221,
+    "text": "What is the strongest emotional connection you've ever felt with a person? (It doesn't have to be romantic.)",
+    "mood": "social",
+    "tier": 1,
+    "tierNumber": 17
+  },
+  {
+    "id": 222,
+    "text": "Do you have or have you ever had a nemesis?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 158
+  },
+  {
+    "id": 223,
+    "text": "What’s the biggest fight you’ve gotten into, and what was it about?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 159
+  },
+  {
+    "id": 224,
+    "text": "What would the ideal version of your life look like?",
+    "mood": "philosophical",
+    "tier": 2,
+    "tierNumber": 160
+  },
+  {
+    "id": 225,
+    "text": "What was the most recent thing that made you belly laugh?",
+    "mood": "playful",
+    "tier": 1,
+    "tierNumber": 18
+  },
+  {
+    "id": 226,
+    "text": "What is the dumbest purchase you’ve ever made?",
+    "mood": "joyful",
+    "tier": 3,
+    "tierNumber": 48
+  },
+  {
+    "id": 227,
+    "text": "If you had to write your own eulogy to be read at your funeral, what would it say in brief?",
+    "mood": "playful",
+    "tier": 1,
+    "tierNumber": 19
+  },
+  {
+    "id": 228,
+    "text": "You have the opportunity to give a 10 minute speech which will be broadcast worldwide. What do you say?",
+    "mood": "philosophical",
+    "tier": 2,
+    "tierNumber": 161
+  },
+  {
+    "id": 229,
+    "text": "How long do you think you could survive in a remote forest with no tools?",
+    "mood": "curious",
+    "tier": 2,
+    "tierNumber": 162
+  },
+  {
+    "id": 230,
+    "text": "What person in your life would you most want to be stuck in an elevator with for 24 hours?",
+    "mood": "philosophical",
+    "tier": 2,
+    "tierNumber": 163
+  },
+  {
+    "id": 231,
+    "text": "What is the most obscure fact you know?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 164
+  },
+  {
+    "id": 232,
+    "text": "Is there something you want to tell someone, but haven’t? Why haven’t you done it, and how do you think they would react if you told them?",
+    "mood": "curious",
+    "tier": 2,
+    "tierNumber": 165
+  },
+  {
+    "id": 233,
+    "text": "What’s a rant you’ve been holding in?",
+    "mood": "nostalgic",
+    "tier": 2,
+    "tierNumber": 166
+  },
+  {
+    "id": 234,
+    "text": "What subject could you teach a college course on? What would be the title of the course, and what units would you cover?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 167
+  },
+  {
+    "id": 235,
+    "text": "Have you ever had a recurring dream or nightmare? What was it?",
+    "mood": "nostalgic",
+    "tier": 2,
+    "tierNumber": 168
+  },
+  {
+    "id": 236,
+    "text": "What gives you hope for the future?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 169
+  },
+  {
+    "id": 237,
+    "text": "What is something you fantasize about often?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 170
+  },
+  {
+    "id": 238,
+    "text": "What do you find yourself thinking about just before you fall asleep?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 171
+  },
+  {
+    "id": 239,
+    "text": "What was your favourite family tradition growing up? Have you created a tradition of your own?",
+    "mood": "social",
+    "tier": 2,
+    "tierNumber": 172
+  },
+  {
+    "id": 240,
+    "text": "What is something you’re embarrassed to admit you enjoy? Why are you embarrassed about it?",
+    "mood": "vulnerable",
+    "tier": 3,
+    "tierNumber": 49
+  },
+  {
+    "id": 241,
+    "text": "What is the first thing you hope people notice about you?",
+    "mood": "social",
+    "tier": 1,
+    "tierNumber": 20
+  },
+  {
+    "id": 242,
+    "text": "When was the last time you did something nice for someone completely unprompted?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 173
+  },
+  {
+    "id": 243,
+    "text": "What is a misconception people have about your profession?",
+    "mood": "social",
+    "tier": 1,
+    "tierNumber": 21
+  },
+  {
+    "id": 244,
+    "text": "What do you want written on your headstone?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 174
+  },
+  {
+    "id": 245,
+    "text": "What situation made you feel like a complete idiot?",
+    "mood": "conversational",
+    "tier": 1,
+    "tierNumber": 22
+  },
+  {
+    "id": 246,
+    "text": "What outfit makes you feel invincible?",
+    "mood": "conversational",
+    "tier": 1,
+    "tierNumber": 23
+  },
+  {
+    "id": 247,
+    "text": "Have you ever hit “rock bottom”? What did it look and feel like to you? What situations or decisions led to it? How did you get out, or have you gotten out yet?",
+    "mood": "curious",
+    "tier": 2,
+    "tierNumber": 175
+  },
+  {
+    "id": 248,
+    "text": "What current trend do you find troubling and why?",
+    "mood": "curious",
+    "tier": 2,
+    "tierNumber": 176
+  },
+  {
+    "id": 249,
+    "text": "What is the worst thing in your life that has resulted from a complete misunderstanding or miscommunication?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 177
+  },
+  {
+    "id": 250,
+    "text": "What are you currently worrying about, if anything? What could happen to make you stop worrying about it?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 178
+  },
+  {
+    "id": 251,
+    "text": "Do you think humanity will go extinct? How and when do you think it will happen?",
+    "mood": "philosophical",
+    "tier": 2,
+    "tierNumber": 179
+  },
+  {
+    "id": 252,
+    "text": "Is there a problem or situation for which you could use some advice?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 180
+  },
+  {
+    "id": 253,
+    "text": "Has your gut feeling or first impression about something ever been wrong?",
+    "mood": "conversational",
+    "tier": 1,
+    "tierNumber": 24
+  },
+  {
+    "id": 254,
+    "text": "What is your catchphrase, or something you find yourself saying often?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 181
+  },
+  {
+    "id": 255,
+    "text": "At a party, are you the social butterfly who chats with everyone, the intense conversationalist who gets really deep with someone, the person who showed up for the snacks, the person getting drunk, the person dancing, the host, the person hanging around the edges and not talking much, or someone else?",
+    "mood": "conversational",
+    "tier": 1,
+    "tierNumber": 25
+  },
+  {
+    "id": 256,
+    "text": "A stranger is inhabiting your body for the day. What are some tips you’d give them?",
+    "mood": "playful",
+    "tier": 1,
+    "tierNumber": 26
+  },
+  {
+    "id": 257,
+    "text": "Are you currently waiting for something? What are you waiting for? What are the best and worst possible scenarios?",
+    "mood": "joyful",
+    "tier": 3,
+    "tierNumber": 50
+  },
+  {
+    "id": 258,
+    "text": "Is there someone you knew once but have lost touch with? What happened? Do you know where they are now?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 182
+  },
+  {
+    "id": 259,
+    "text": "What is something you love, but can’t recommend to anyone you know because you know they won’t like it?",
+    "mood": "joyful",
+    "tier": 3,
+    "tierNumber": 51
+  },
+  {
+    "id": 260,
+    "text": "Who was your childhood hero? Do you still look up to them? Why or why not?",
+    "mood": "curious",
+    "tier": 2,
+    "tierNumber": 183
+  },
+  {
+    "id": 261,
+    "text": "What’s something you’ve done so many times, you could do it with your eyes closed?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 184
+  },
+  {
+    "id": 262,
+    "text": "What instantly makes you feel like a child again?",
+    "mood": "conversational",
+    "tier": 1,
+    "tierNumber": 27
+  },
+  {
+    "id": 263,
+    "text": "What do you think happens after we die, if anything?",
+    "mood": "philosophical",
+    "tier": 2,
+    "tierNumber": 185
+  },
+  {
+    "id": 264,
+    "text": "Have you ever written a thank-you note to someone who created or helped create something you enjoy? If not, who would you write to and what would you thank them for?",
+    "mood": "joyful",
+    "tier": 3,
+    "tierNumber": 52
+  },
+  {
+    "id": 265,
+    "text": "What is your perfect meal? Describe it—everything from the company to the setting to the music to, of course, the food.",
+    "mood": "conversational",
+    "tier": 1,
+    "tierNumber": 28
+  },
+  {
+    "id": 266,
+    "text": "What are people not grateful enough for?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 186
+  },
+  {
+    "id": 267,
+    "text": "What is the smallest thing that can ruin your day?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 187
+  },
+  {
+    "id": 268,
+    "text": "Is there anyone you envy? What is it about them that you envy? If not, what is something people might envy you for?",
+    "mood": "social",
+    "tier": 1,
+    "tierNumber": 29
+  },
+  {
+    "id": 269,
+    "text": "What is the most recent thing (skill, technique, theory, subject, etc.) you taught yourself?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 188
+  },
+  {
+    "id": 270,
+    "text": "What is something you wish people cared less about? How do you think the world would be better if people cared less about it?",
+    "mood": "social",
+    "tier": 1,
+    "tierNumber": 30
+  },
+  {
+    "id": 271,
+    "text": "What is something you wish people cared more about? How do you think the world would be better if people cared more about it?",
+    "mood": "social",
+    "tier": 1,
+    "tierNumber": 31
+  },
+  {
+    "id": 272,
+    "text": "How do you feel about the future right now? Are you nervous, excited, unenthused?",
+    "mood": "joyful",
+    "tier": 3,
+    "tierNumber": 53
+  },
+  {
+    "id": 273,
+    "text": "Have you ever cried in public? If so, was the reason?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 189
+  },
+  {
+    "id": 274,
+    "text": "Do you have an inside joke with friends or family? How did it begin?",
+    "mood": "social",
+    "tier": 2,
+    "tierNumber": 190
+  },
+  {
+    "id": 275,
+    "text": "What immediately makes you think less of someone?",
+    "mood": "philosophical",
+    "tier": 2,
+    "tierNumber": 191
+  },
+  {
+    "id": 276,
+    "text": "What immediately makes you think more highly of someone?",
+    "mood": "philosophical",
+    "tier": 2,
+    "tierNumber": 192
+  },
+  {
+    "id": 277,
+    "text": "Who could you listen to for hours? It can be someone you know or someone you don’t.",
+    "mood": "conversational",
+    "tier": 1,
+    "tierNumber": 32
+  },
+  {
+    "id": 278,
+    "text": "What social custom do you wish would end and why?",
+    "mood": "social",
+    "tier": 1,
+    "tierNumber": 33
+  },
+  {
+    "id": 279,
+    "text": "If a biopic were made of your life, which parts would you want to be left out and why?",
+    "mood": "curious",
+    "tier": 2,
+    "tierNumber": 193
+  },
+  {
+    "id": 280,
+    "text": "What were the longest five minutes you’ve ever experienced?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 194
+  },
+  {
+    "id": 281,
+    "text": "Have you discovered anything about yourself in the past year?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 195
+  },
+  {
+    "id": 282,
+    "text": "How would you want your children’s childhoods to be different from your own?",
+    "mood": "nostalgic",
+    "tier": 2,
+    "tierNumber": 196
+  },
+  {
+    "id": 283,
+    "text": "What’s the quickest way to get you angry?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 197
+  },
+  {
+    "id": 284,
+    "text": "Have you ever hidden something from your family or friends? How long did you hide it for, and why?",
+    "mood": "social",
+    "tier": 2,
+    "tierNumber": 198
+  },
+  {
+    "id": 285,
+    "text": "How does the current generation of children differ from what children were like when you were younger?",
+    "mood": "nostalgic",
+    "tier": 2,
+    "tierNumber": 199
+  },
+  {
+    "id": 286,
+    "text": "How would your life change if you inherited $100,000 tomorrow?",
+    "mood": "curious",
+    "tier": 2,
+    "tierNumber": 200
+  },
+  {
+    "id": 287,
+    "text": "What’s the strangest situation you’ve ever found yourself in?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 201
+  },
+  {
+    "id": 288,
+    "text": "What is the best thing that happened to you this week?",
+    "mood": "joyful",
+    "tier": 3,
+    "tierNumber": 54
+  },
+  {
+    "id": 289,
+    "text": "Do you have a nickname? If so, who gave it to you and how did it come about? If you could choose a nickname for yourself, what would you want it to be and why?",
+    "mood": "curious",
+    "tier": 2,
+    "tierNumber": 202
+  },
+  {
+    "id": 290,
+    "text": "What’s the most beautiful view you’ve ever seen?",
+    "mood": "joyful",
+    "tier": 3,
+    "tierNumber": 55
+  },
+  {
+    "id": 291,
+    "text": "How did you and your best friend (or significant other, if applicable) meet?",
+    "mood": "joyful",
+    "tier": 3,
+    "tierNumber": 56
+  },
+  {
+    "id": 292,
+    "text": "What are you looking forward to?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 203
+  },
+  {
+    "id": 293,
+    "text": "What activity makes you lose track of time?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 204
+  },
+  {
+    "id": 294,
+    "text": "What is the most useless talent or skill you possess? How and why did you learn it?",
+    "mood": "curious",
+    "tier": 2,
+    "tierNumber": 205
+  },
+  {
+    "id": 295,
+    "text": "If you opened a restaurant, what would you name it, and what cuisine would you serve? What would the atmosphere be like?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 206
+  },
+  {
+    "id": 296,
+    "text": "When you were a kid, were you excited to be a grownup? What about growing up excited you, if anything?",
+    "mood": "joyful",
+    "tier": 3,
+    "tierNumber": 57
+  },
+  {
+    "id": 297,
+    "text": "Assume you have a lot of musical talent. If you started a band, how many people would be in it and which position would you be? What would you name it? What genre would you play?",
+    "mood": "social",
+    "tier": 1,
+    "tierNumber": 34
+  },
+  {
+    "id": 298,
+    "text": "When was the last time you tried something new? What was it? Did you enjoy it?",
+    "mood": "joyful",
+    "tier": 3,
+    "tierNumber": 58
+  },
+  {
+    "id": 299,
+    "text": "What’s something you went through that you wouldn’t wish on your worst enemy?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 207
+  },
+  {
+    "id": 300,
+    "text": "When do you feel like the best version of yourself?",
+    "mood": "joyful",
+    "tier": 3,
+    "tierNumber": 59
+  },
+  {
+    "id": 301,
+    "text": "What keeps you up at night?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 208
+  },
+  {
+    "id": 302,
+    "text": "Has a piece of media (book, film, play, song, etc.) ever changed the way you thought about the world?",
+    "mood": "philosophical",
+    "tier": 2,
+    "tierNumber": 209
+  },
+  {
+    "id": 303,
+    "text": "If you were a ghost tied to one location in the afterlife, where would you haunt?",
+    "mood": "philosophical",
+    "tier": 2,
+    "tierNumber": 210
+  },
+  {
+    "id": 304,
+    "text": "What are the stories behind your scars/tattoos, if you have any?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 211
+  },
+  {
+    "id": 305,
+    "text": "What is something you are confident you will never do in your life?",
+    "mood": "philosophical",
+    "tier": 2,
+    "tierNumber": 212
+  },
+  {
+    "id": 306,
+    "text": "What’s your million dollar idea for a business or invention?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 213
+  },
+  {
+    "id": 307,
+    "text": "What physical feature of yours would a caricature artist blow out of proportion?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 214
+  },
+  {
+    "id": 308,
+    "text": "What is something you and I disagree on?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 215
+  },
+  {
+    "id": 309,
+    "text": "What was the best part of your day? Week? Year?",
+    "mood": "joyful",
+    "tier": 1,
+    "tierNumber": 35
+  },
+  {
+    "id": 310,
+    "text": "Tell me something about yourself that you wouldn't mention the first time you met someone.",
+    "mood": "reflective",
+    "tier": 1,
+    "tierNumber": 36
+  },
+  {
+    "id": 311,
+    "text": "What's the best gift you've ever given or received?",
+    "mood": "joyful",
+    "tier": 1,
+    "tierNumber": 37
+  },
+  {
+    "id": 312,
+    "text": "What's your aesthetic? How did you arrive at it?",
+    "mood": "curious",
+    "tier": 1,
+    "tierNumber": 38
+  },
+  {
+    "id": 313,
+    "text": "Do you have any nicknames? If so, what's the story behind them?",
+    "mood": "conversational",
+    "tier": 1,
+    "tierNumber": 39
+  },
+  {
+    "id": 314,
+    "text": "When was the last time you did something for the first time?",
+    "mood": "reflective",
+    "tier": 1,
+    "tierNumber": 40
+  },
+  {
+    "id": 315,
+    "text": "What is your latest discovery about or in the city in which you live?",
+    "mood": "curious",
+    "tier": 1,
+    "tierNumber": 41
+  },
+  {
+    "id": 316,
+    "text": "Would you like to be famous? In what way or for what?",
+    "mood": "reflective",
+    "tier": 1,
+    "tierNumber": 42
+  },
+  {
+    "id": 317,
+    "text": "What's your best memory from high school?",
+    "mood": "joyful",
+    "tier": 1,
+    "tierNumber": 43
+  },
+  {
+    "id": 318,
+    "text": "What's the best compliment you've ever received?",
+    "mood": "joyful",
+    "tier": 1,
+    "tierNumber": 44
+  },
+  {
+    "id": 319,
+    "text": "What would constitute a perfect day for you?",
+    "mood": "reflective",
+    "tier": 1,
+    "tierNumber": 45
+  },
+  {
+    "id": 320,
+    "text": "If you could gain any quality or ability, what would it be?",
+    "mood": "reflective",
+    "tier": 1,
+    "tierNumber": 46
+  },
+  {
+    "id": 321,
+    "text": "Give the choice of anyone in the world, who would you want as a dinner guest?",
+    "mood": "philosophical",
+    "tier": 1,
+    "tierNumber": 47
+  },
+  {
+    "id": 322,
+    "text": "What's a work (book, movie, etc.) that shaped the person you are today?",
+    "mood": "reflective",
+    "tier": 1,
+    "tierNumber": 48
+  },
+  {
+    "id": 323,
+    "text": "Tell me about a time that you were spontaneous.",
+    "mood": "conversational",
+    "tier": 1,
+    "tierNumber": 49
+  },
+  {
+    "id": 324,
+    "text": "What's the most illegal act you've ever done and are comfortable sharing?",
+    "mood": "reflective",
+    "tier": 1,
+    "tierNumber": 50
+  },
+  {
+    "id": 325,
+    "text": "When did you last leave your comfort zone?",
+    "mood": "reflective",
+    "tier": 1,
+    "tierNumber": 51
+  },
+  {
+    "id": 326,
+    "text": "What was your last epiphany?",
+    "mood": "reflective",
+    "tier": 1,
+    "tierNumber": 52
+  },
+  {
+    "id": 327,
+    "text": "Would you pick a different career path if you did life again?",
+    "mood": "philosophical",
+    "tier": 1,
+    "tierNumber": 53
+  },
+  {
+    "id": 328,
+    "text": "What's one specific fact about what it's like to live in your particular body?",
+    "mood": "reflective",
+    "tier": 1,
+    "tierNumber": 54
+  },
+  {
+    "id": 329,
+    "text": "What was your most memorable first kiss?",
+    "mood": "romantic",
+    "tier": 2,
+    "tierNumber": 216
+  },
+  {
+    "id": 330,
+    "text": "With whom do you have the best connection in your family? Why?",
+    "mood": "social",
+    "tier": 2,
+    "tierNumber": 217
+  },
+  {
+    "id": 331,
+    "text": "What's the most memorable date you've ever had?",
+    "mood": "romantic",
+    "tier": 2,
+    "tierNumber": 218
+  },
+  {
+    "id": 332,
+    "text": "Tell me about your biggest crush.",
+    "mood": "romantic",
+    "tier": 2,
+    "tierNumber": 219
+  },
+  {
+    "id": 333,
+    "text": "Who do you respect most in your life? Why?",
+    "mood": "curious",
+    "tier": 2,
+    "tierNumber": 220
+  },
+  {
+    "id": 334,
+    "text": "Do you have an enemy? If so, why?",
+    "mood": "curious",
+    "tier": 2,
+    "tierNumber": 221
+  },
+  {
+    "id": 335,
+    "text": "How did your best friend become your best friend?",
+    "mood": "joyful",
+    "tier": 2,
+    "tierNumber": 222
+  },
+  {
+    "id": 336,
+    "text": "How did your parents' values shape your career choice?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 223
+  },
+  {
+    "id": 337,
+    "text": "What do you value most in a friendship?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 224
+  },
+  {
+    "id": 338,
+    "text": "For what in the past year do you feel most grateful?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 225
+  },
+  {
+    "id": 339,
+    "text": "Is there something you've dreamed of doing for a long time? Why haven't you done it?",
+    "mood": "nostalgic",
+    "tier": 2,
+    "tierNumber": 226
+  },
+  {
+    "id": 340,
+    "text": "What's your greatest accomplishment?",
+    "mood": "joyful",
+    "tier": 2,
+    "tierNumber": 227
+  },
+  {
+    "id": 341,
+    "text": "What's an embarrassing moment in your life that you still remember?",
+    "mood": "vulnerable",
+    "tier": 2,
+    "tierNumber": 228
+  },
+  {
+    "id": 342,
+    "text": "What does it mean to you to live a good life?",
+    "mood": "philosophical",
+    "tier": 2,
+    "tierNumber": 229
+  },
+  {
+    "id": 343,
+    "text": "What experience have you had that made you a more compassionate person?",
+    "mood": "romantic",
+    "tier": 2,
+    "tierNumber": 230
+  },
+  {
+    "id": 344,
+    "text": "When was the last time you faced a big ethical dilemma? What did you do?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 231
+  },
+  {
+    "id": 345,
+    "text": "What brings you joy?",
+    "mood": "joyful",
+    "tier": 2,
+    "tierNumber": 232
+  },
+  {
+    "id": 346,
+    "text": "Do you feel fulfilled by your work? Why or why not?",
+    "mood": "curious",
+    "tier": 2,
+    "tierNumber": 233
+  },
+  {
+    "id": 347,
+    "text": "When was the last time you were really proud of yourself?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 234
+  },
+  {
+    "id": 348,
+    "text": "What's the most important self-discovery you made about yourself in the past year?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 235
+  },
+  {
+    "id": 349,
+    "text": "What's an experience in your past that really shaped your worldview? Why?",
+    "mood": "nostalgic",
+    "tier": 2,
+    "tierNumber": 236
+  },
+  {
+    "id": 350,
+    "text": "How do you hope you'll change as a person in the future?",
+    "mood": "curious",
+    "tier": 2,
+    "tierNumber": 237
+  },
+  {
+    "id": 351,
+    "text": "What excites you most about the world in which we live?",
+    "mood": "philosophical",
+    "tier": 2,
+    "tierNumber": 238
+  },
+  {
+    "id": 352,
+    "text": "What frustrates you most about the world in which we live?",
+    "mood": "philosophical",
+    "tier": 2,
+    "tierNumber": 239
+  },
+  {
+    "id": 353,
+    "text": "What are three of your personal qualities of which you're most proud?",
+    "mood": "reflective",
+    "tier": 2,
+    "tierNumber": 240
+  },
+  {
+    "id": 354,
+    "text": "What have you always wanted in romantic relationships but never had?",
+    "mood": "social",
+    "tier": 3,
+    "tierNumber": 60
+  },
+  {
+    "id": 355,
+    "text": "If you were to die with no warning, what would you most regret not telling someone? Why haven't you told them yet?",
+    "mood": "nostalgic",
+    "tier": 3,
+    "tierNumber": 61
+  },
+  {
+    "id": 356,
+    "text": "What liberates you?",
+    "mood": "reflective",
+    "tier": 3,
+    "tierNumber": 62
+  },
+  {
+    "id": 357,
+    "text": "Do you have enough love and affection in your life? Why or why not?",
+    "mood": "curious",
+    "tier": 3,
+    "tierNumber": 63
+  },
+  {
+    "id": 358,
+    "text": "Tell me about your hardest breakup and why it happened.",
+    "mood": "vulnerable",
+    "tier": 3,
+    "tierNumber": 64
+  },
+  {
+    "id": 359,
+    "text": "What were the major tipping points in your life that shaped your identity most? How did they affect you?",
+    "mood": "curious",
+    "tier": 3,
+    "tierNumber": 65
+  },
+  {
+    "id": 360,
+    "text": "What's your biggest insecurity?",
+    "mood": "reflective",
+    "tier": 3,
+    "tierNumber": 66
+  },
+  {
+    "id": 361,
+    "text": "Tell me about a time that someone really hurt you.",
+    "mood": "vulnerable",
+    "tier": 3,
+    "tierNumber": 67
+  },
+  {
+    "id": 362,
+    "text": "Tell me about a time that you really hurt someone else.",
+    "mood": "vulnerable",
+    "tier": 3,
+    "tierNumber": 68
+  },
+  {
+    "id": 363,
+    "text": "What makes you look down on other people?",
+    "mood": "social",
+    "tier": 3,
+    "tierNumber": 69
+  },
+  {
+    "id": 364,
+    "text": "What do you think makes other people look down on you?",
+    "mood": "social",
+    "tier": 3,
+    "tierNumber": 70
+  },
+  {
+    "id": 365,
+    "text": "Imagine you're a parent. How would you raise your child differently from the way you were raised?",
+    "mood": "curious",
+    "tier": 3,
+    "tierNumber": 71
+  },
+  {
+    "id": 366,
+    "text": "How do you feel about your relationship with your mother?",
+    "mood": "social",
+    "tier": 3,
+    "tierNumber": 72
+  },
+  {
+    "id": 367,
+    "text": "How do you feel about your relationship with your father?",
+    "mood": "social",
+    "tier": 3,
+    "tierNumber": 73
+  },
+  {
+    "id": 368,
+    "text": "Are your passions, morals, ideals, etc., consistent with the way you live your life? If not, why not?",
+    "mood": "curious",
+    "tier": 3,
+    "tierNumber": 74
+  },
+  {
+    "id": 369,
+    "text": "How do you assign self-worth?",
+    "mood": "reflective",
+    "tier": 3,
+    "tierNumber": 75
+  },
+  {
+    "id": 370,
+    "text": "If you knew that, in one year, you would die suddenly, would you change anything about the way you're living now? Why?",
+    "mood": "curious",
+    "tier": 3,
+    "tierNumber": 76
+  },
+  {
+    "id": 371,
+    "text": "What life experience made you grow the most?",
+    "mood": "philosophical",
+    "tier": 3,
+    "tierNumber": 77
+  },
+  {
+    "id": 372,
+    "text": "What's your most treasured memory?",
+    "mood": "nostalgic",
+    "tier": 3,
+    "tierNumber": 78
+  },
+  {
+    "id": 373,
+    "text": "Are you content? Why or why not?",
+    "mood": "curious",
+    "tier": 3,
+    "tierNumber": 79
+  },
+  {
+    "id": 374,
+    "text": "If you could change one decision you made in your life, what would it be? Why?",
+    "mood": "curious",
+    "tier": 3,
+    "tierNumber": 80
+  },
+  {
+    "id": 375,
+    "text": "When did you last cry in front of another person? By yourself?",
+    "mood": "vulnerable",
+    "tier": 3,
+    "tierNumber": 81
+  },
+  {
+    "id": 376,
+    "text": "What's the most depressed you've ever been? What happened?",
+    "mood": "reflective",
+    "tier": 3,
+    "tierNumber": 82
+  },
+  {
+    "id": 377,
+    "text": "What's the hardest experience you've ever had to undergo?",
+    "mood": "vulnerable",
+    "tier": 3,
+    "tierNumber": 83
+  },
+  {
+    "id": 378,
+    "text": "What made you feel most insecure in your childhood?",
+    "mood": "vulnerable",
+    "tier": 3,
+    "tierNumber": 84
+  },
+  {
+    "id": 379,
+    "text": "What's your biggest regret?",
+    "mood": "reflective",
+    "tier": 3,
+    "tierNumber": 85
+  },
+  {
+    "id": 380,
+    "text": "What's a major problem you're facing in your life right now?",
+    "mood": "philosophical",
+    "tier": 3,
+    "tierNumber": 86
+  },
+  {
+    "id": 381,
+    "text": "What do you see as your responsibilities to the world? Your loved ones? Yourself?",
+    "mood": "joyful",
+    "tier": 3,
+    "tierNumber": 87
+  },
+  {
+    "id": 382,
+    "text": "What are three of your personal qualities of which you're most ashamed?",
+    "mood": "vulnerable",
+    "tier": 3,
+    "tierNumber": 88
+  },
+  {
+    "id": 383,
+    "text": "Where in your life are you giving more than you're taking? What about taking more than you're giving?",
+    "mood": "philosophical",
+    "tier": 3,
+    "tierNumber": 89
+  }
+]
