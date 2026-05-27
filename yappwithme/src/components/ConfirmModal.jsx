@@ -6,11 +6,11 @@ function ConfirmModal({ title, message, confirmLabel, cancelLabel, onConfirm, on
       <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
         <h3 className={styles.title}>{title}</h3>
         <p className={styles.message}>{message}</p>
-        <div className={styles.buttons}>
-          <button className={styles.confirmButton} onClick={onConfirm}>
+        <div className={styles.actions}>
+          <button className={styles.confirmBtn} onClick={onConfirm}>
             {confirmLabel || 'Yes'}
           </button>
-          <button className={styles.cancelButton} onClick={onCancel}>
+          <button className={styles.cancelBtn} onClick={onCancel}>
             {cancelLabel || 'Cancel'}
           </button>
         </div>

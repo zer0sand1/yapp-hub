@@ -70,11 +70,9 @@ function Lobby({ send }) {
   if (!state.connected && !state.roomCode) {
     return (
       <div className={styles.container}>
-        <button className={styles.backButton} onClick={goBack}>← Back</button>
+        <button className={styles.backButton} onClick={goBack}>Back</button>
         <h2 className={styles.heading}>Connecting...</h2>
-        <p style={{ fontFamily: 'var(--font-family)', fontSize: '0.9rem', color: 'rgba(255,255,255,0.5)', textAlign: 'center' }}>
-          Establishing connection to game server...
-        </p>
+        <p className={styles.hint}>Establishing connection to game server.</p>
       </div>
     );
   }
@@ -82,7 +80,7 @@ function Lobby({ send }) {
   if (state.roomCode && state.isHost) {
     return (
       <div className={styles.container}>
-        <button className={styles.backButton} onClick={goBack}>← Back</button>
+        <button className={styles.backButton} onClick={goBack}>Back</button>
         <h2 className={styles.heading}>Your Room</h2>
 
         <div className={styles.codeBox}>
@@ -93,21 +91,18 @@ function Lobby({ send }) {
             setCopied(true);
             setTimeout(() => setCopied(false), 2000);
           }}>
-            {copied ? '✓ Copied!' : 'Copy Code'}
+            {copied ? 'Copied' : 'Copy Code'}
           </button>
         </div>
 
         <button className={styles.shareButton} onClick={handleShareLink}>
-          {copied ? '✓ Link Copied!' : '🔗 Share Link'}
+          {copied ? 'Link Copied' : 'Share Link'}
         </button>
-
-        <p className={styles.shareHint}>Share this link or code with your friends</p>
 
         <div className={styles.playerList}>
           <h3 className={styles.listHeading}>Players ({state.players.length})</h3>
           {state.players.map((p) => (
             <div key={p.id} className={styles.playerRow}>
-              <span className={styles.playerDot} />
               <span className={styles.playerName}>{p.name}</span>
             </div>
           ))}
@@ -118,7 +113,7 @@ function Lobby({ send }) {
           onClick={handleStartGame}
           disabled={state.players.length < 2}
         >
-          {state.players.length < 2 ? 'Waiting for players...' : 'Start Game'}
+          {state.players.length < 2 ? 'Waiting for players...' : 'Begin'}
         </button>
       </div>
     );
@@ -127,20 +122,19 @@ function Lobby({ send }) {
   if (state.connected && !state.isHost && state.players.length > 0) {
     return (
       <div className={styles.container}>
-        <button className={styles.backButton} onClick={goBack}>← Leave</button>
+        <button className={styles.backButton} onClick={goBack}>Leave</button>
         <h2 className={styles.heading}>Joined Room</h2>
 
         <div className={styles.playerList}>
           <h3 className={styles.listHeading}>Players ({state.players.length})</h3>
           {state.players.map((p) => (
             <div key={p.id} className={styles.playerRow}>
-              <span className={styles.playerDot} />
               <span className={styles.playerName}>{p.name}</span>
             </div>
           ))}
         </div>
 
-        <p className={styles.waitingText}>Waiting for host to start...</p>
+        <p className={styles.waitingText}>Waiting for host to begin...</p>
       </div>
     );
   }
@@ -148,7 +142,7 @@ function Lobby({ send }) {
   if (view === 'create') {
     return (
       <div className={styles.container}>
-        <button className={styles.backButton} onClick={() => setView('choose')}>← Back</button>
+        <button className={styles.backButton} onClick={() => setView('choose')}>Back</button>
         <h2 className={styles.heading}>Create Room</h2>
 
         <div className={styles.inputGroup}>
@@ -181,12 +175,12 @@ function Lobby({ send }) {
         <button className={styles.backButton} onClick={() => {
           setInviteHost('');
           setView('choose');
-        }}>← Back</button>
+        }}>Back</button>
         <h2 className={styles.heading}>Join Room</h2>
 
         {inviteHost && (
           <p className={styles.inviteMessage}>
-            <strong>{inviteHost}</strong> has invited you to join!
+            <strong>{inviteHost}</strong> has invited you to join.
           </p>
         )}
 
@@ -230,18 +224,16 @@ function Lobby({ send }) {
 
   return (
     <div className={styles.container}>
-      <button className={styles.backButton} onClick={goBack}>← Back</button>
+      <button className={styles.backButton} onClick={goBack}>Back</button>
       <h2 className={styles.heading}>Play Remotely</h2>
 
       <div className={styles.buttons}>
         <button className={styles.card} onClick={() => setView('create')}>
-          <span className={styles.cardIcon}>🚀</span>
           <span className={styles.cardTitle}>Create Room</span>
           <span className={styles.cardDesc}>Host a new game session</span>
         </button>
 
         <button className={styles.card} onClick={() => setView('join')}>
-          <span className={styles.cardIcon}>🔗</span>
           <span className={styles.cardTitle}>Join Room</span>
           <span className={styles.cardDesc}>Enter a code or open a shared link</span>
         </button>

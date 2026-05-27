@@ -1,13 +1,13 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { GameProvider, useGameContext } from './context/GameContext';
 import { useDatabase } from './hooks/useDatabase';
 import ErrorBoundary from './components/ErrorBoundary';
+import GrainOverlay from './components/GrainOverlay';
 import BackgroundGradient from './components/BackgroundGradient';
 import OfflineFallback from './components/OfflineFallback';
 import LandingScreen from './components/LandingScreen';
 import NameEntry from './components/NameEntry';
-import NumberScroller from './components/NumberScroller';
-import BottleSpin from './components/BottleSpin';
+import HandoffScreen from './components/HandoffScreen';
 import PlayerStrip from './components/PlayerStrip';
 import QuestionCard from './components/QuestionCard';
 import TierProgression from './components/TierProgression';
@@ -62,20 +62,175 @@ function AppContent() {
     }
   }, [dispatch]);
 
+  // Initialize first question when entering question phase with no question
+  useEffect(() => {
+    if (state.phase === 'question' && !state.currentQuestionId) {
+      const remaining = state.questionsRemaining[state.tier];
+      if (remaining && remaining.length > 0) {
+        dispatch({ type: 'NEXT_QUESTION', payload: { tier: state.tier } });
+        if (!state.currentAnswererId && state.players.length > 0) {
+          dispatch({ type: 'SET_CURRENT_ANSWERER', payload: state.players[0].id });
+        }
+      }
+    }
+  }, [state.phase, state.currentQuestionId, state.questionsRemaining, state.tier, state.currentAnswererId, state.players, dispatch]);
+
   const isRemote = state.mode === 'remote';
   const { send } = useWebSocket(isRemote ? dispatch : null);
-  const isGamePhase = ['number_pick', 'bottle_spin', 'question', 'tier_prompt'].includes(state.phase);
+  const isGamePhase = ['question', 'handoff', 'tier_prompt', 'number_pick', 'bottle_spin'].includes(state.phase);
 
   const currentPlayer = state.players.find((p) => p.id === state.currentAnswererId);
   const currentQuestion = state.questions.find((q) => q.id === state.currentQuestionId);
 
+  const getNextPlayerId = useCallback(() => {
+    if (state.players.length === 0) return null;
+    if (state.players.length === 1) return state.players[0].id;
+    const currentIdx = state.players.findIndex((p) => p.id === state.currentAnswererId);
+    const nextIdx = (currentIdx + 1) % state.players.length;
+    return state.players[nextIdx].id;
+  }, [state.players, state.currentAnswererId]);
+
+  const goToHandoff = useCallback(() => {
+    const nextId = getNextPlayerId();
+    if (nextId) {
+      dispatch({ type: 'CYCLE_NEXT_PLAYER', payload: { nextPlayerId: nextId } });
+    }
+    dispatch({ type: 'SET_PHASE', payload: 'handoff' });
+  }, [getNextPlayerId, dispatch]);
+
+  const continueFromHandoff = useCallback(() => {
+    dispatch({ type: 'NEXT_QUESTION', payload: { tier: state.tier } });
+    dispatch({ type: 'SET_PHASE', payload: 'question' });
+  }, [state.tier, dispatch]);
+
+  const handleAnswered = useCallback(() => {
+    if (!currentPlayer || !currentQuestion) return;
+
+    if (isRemote) {
+      send('answer_given', {
+        playerId: currentPlayer.id,
+        questionId: currentQuestion.id,
+        tier: state.tier,
+      });
+      return;
+    }
+
+    dispatch({
+      type: 'RECORD_ANSWER',
+      payload: { playerId: currentPlayer.id, questionId: currentQuestion.id, tier: state.tier },
+    });
+
+    const updatedPlayers = state.players.map((p) => {
+      if (p.id !== currentPlayer.id) return p;
+      return {
+        ...p,
+        answersPerTier: {
+          ...p.answersPerTier,
+          [state.tier]: p.answersPerTier[state.tier] + 1,
+        },
+      };
+    });
+
+    const allAboveThreshold = updatedPlayers.every((p) => p.answersPerTier[state.tier] >= 2);
+    if (allAboveThreshold && state.tier < 3) {
+      dispatch({ type: 'SET_PHASE', payload: 'tier_prompt' });
+    } else {
+      goToHandoff();
+    }
+  }, [currentPlayer, currentQuestion, isRemote, send, state.tier, state.players, dispatch, goToHandoff]);
+
+  const handlePass = useCallback(() => {
+    if (!currentPlayer || !currentQuestion) return;
+
+    if (isRemote) {
+      send('pass_question', {
+        playerId: currentPlayer.id,
+        questionId: currentQuestion.id,
+        tier: state.tier,
+      });
+      return;
+    }
+
+    dispatch({
+      type: 'USE_PASS',
+      payload: { playerId: currentPlayer.id, questionId: currentQuestion.id, tier: state.tier },
+    });
+    dispatch({ type: 'NEXT_QUESTION', payload: { tier: state.tier } });
+    dispatch({ type: 'SET_PHASE', payload: 'question' });
+  }, [currentPlayer, currentQuestion, isRemote, send, state.tier, dispatch]);
+
+  const handleTierGoDeeper = useCallback(() => {
+    if (isRemote) {
+      send('tier_decision', { decision: 'deeper' });
+      return;
+    }
+    const next = state.tier + 1;
+    dispatch({ type: 'UNLOCK_TIER', payload: next });
+    dispatch({ type: 'SET_TIER', payload: next });
+    dispatch({ type: 'SET_PHASE', payload: 'question' });
+  }, [isRemote, send, state.tier, dispatch]);
+
+  const handleTierStay = useCallback(() => {
+    if (isRemote) {
+      send('tier_decision', { decision: 'stay' });
+      return;
+    }
+    goToHandoff();
+  }, [isRemote, send, goToHandoff]);
+
+  const handleTierManualUnlock = useCallback((tier) => {
+    if (isRemote) {
+      send('tier_decision', { decision: 'deeper' });
+      return;
+    }
+    dispatch({ type: 'UNLOCK_TIER', payload: tier });
+    dispatch({ type: 'SET_TIER', payload: tier });
+    dispatch({ type: 'SET_PHASE', payload: 'question' });
+  }, [isRemote, send, dispatch]);
+
+  // Remote flow: auto-select random question when host enters number_pick
+  useEffect(() => {
+    if (isRemote && state.phase === 'number_pick' && state.isHost && state.questionsRemaining[state.tier]?.length > 0) {
+      const remaining = state.questionsRemaining[state.tier];
+      const randomId = remaining[Math.floor(Math.random() * remaining.length)];
+      send('select_number', { questionId: randomId, tier: state.tier });
+    }
+  }, [isRemote, state.phase, state.isHost, state.questionsRemaining, state.tier, send]);
+
+  // Remote flow: auto-advance past bottle_spin by selecting next player
+  useEffect(() => {
+    if (isRemote && state.phase === 'bottle_spin' && state.isHost) {
+      const nextId = getNextPlayerId();
+      if (nextId) {
+        send('bottle_spin_done', { selectedPlayerId: nextId });
+      }
+    }
+  }, [isRemote, state.phase, state.isHost, getNextPlayerId, send]);
+
   if (dbError && !isRetrying && !isReady) {
     return (
-      <div style={{ position: 'fixed', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 9999, flexDirection: 'column', padding: '2rem' }}>
-        <BackgroundGradient tier={1} />
-        <h1 style={{ fontFamily: 'var(--font-family)', fontSize: '1.75rem', color: '#fff', marginBottom: '1rem', textShadow: '0 2px 8px rgba(0,0,0,0.3)', textAlign: 'center' }}>Unable to load</h1>
-        <p style={{ fontFamily: 'var(--font-family)', fontSize: '1rem', color: 'rgba(255,255,255,0.7)', marginBottom: '2rem', textAlign: 'center', maxWidth: '300px' }}>Could not load the question database. Check your connection and try again.</p>
-        <button onClick={retry} style={{ fontFamily: 'var(--font-family)', fontSize: '1rem', padding: '12px 32px', borderRadius: '24px', border: '2px solid rgba(255,255,255,0.5)', background: 'rgba(255,255,255,0.15)', color: '#fff', cursor: 'pointer', backdropFilter: 'blur(4px)' }}>
+      <div style={{
+        position: 'fixed', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center',
+        zIndex: 9999, flexDirection: 'column', padding: '2rem', background: 'var(--stone)',
+      }}>
+        <GrainOverlay />
+        <h1 style={{
+          fontFamily: 'var(--font-serif)', fontSize: '1.5rem', color: 'var(--charcoal)',
+          marginBottom: '1rem', textAlign: 'center',
+        }}>
+          Unable to load
+        </h1>
+        <p style={{
+          fontFamily: 'var(--font-sans)', fontSize: '0.9rem', color: 'var(--warm-gray)',
+          marginBottom: '2rem', textAlign: 'center', maxWidth: '300px', fontWeight: 300,
+        }}>
+          Could not load the question database. Check your connection and try again.
+        </p>
+        <button onClick={retry} style={{
+          fontFamily: 'var(--font-sans)', fontSize: '0.85rem', padding: '12px 32px',
+          border: '1px solid rgba(58,50,40,0.25)', background: 'transparent',
+          color: 'var(--charcoal)', cursor: 'pointer', letterSpacing: '0.05em',
+        }}>
           Retry
         </button>
       </div>
@@ -84,16 +239,28 @@ function AppContent() {
 
   if (isRetrying) {
     return (
-      <div style={{ position: 'fixed', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'linear-gradient(135deg, #2c3e50 0%, #3498db 100%)' }}>
-        <p style={{ fontFamily: 'var(--font-family)', fontSize: '1.2rem', color: '#fff' }}>Retrying connection...</p>
+      <div style={{
+        position: 'fixed', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center',
+        background: 'linear-gradient(160deg, var(--stone) 0%, var(--terracotta) 100%)',
+      }}>
+        <GrainOverlay />
+        <p style={{ fontFamily: 'var(--font-sans)', fontSize: '1rem', color: 'var(--charcoal)' }}>
+          Retrying connection...
+        </p>
       </div>
     );
   }
 
   if (state.isLoading || !isReady) {
     return (
-      <div style={{ position: 'fixed', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'linear-gradient(135deg, #2c3e50 0%, #3498db 100%)' }}>
-        <p style={{ fontFamily: 'var(--font-family)', fontSize: '1.2rem', color: '#fff' }}>Loading...</p>
+      <div style={{
+        position: 'fixed', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center',
+        background: 'linear-gradient(160deg, var(--stone) 0%, var(--terracotta) 100%)',
+      }}>
+        <GrainOverlay />
+        <p style={{ fontFamily: 'var(--font-sans)', fontSize: '1rem', color: 'var(--charcoal)' }}>
+          Loading...
+        </p>
       </div>
     );
   }
@@ -102,21 +269,26 @@ function AppContent() {
     return (
       <div style={{ position: 'fixed', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         <BackgroundGradient tier={1} />
-        <h1 style={{ fontFamily: 'var(--font-family)', fontSize: '1.5rem', color: '#fff', textShadow: '0 2px 8px rgba(0,0,0,0.3)' }}>No questions available</h1>
+        <GrainOverlay />
+        <h1 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.5rem', color: 'var(--charcoal)' }}>
+          No questions available
+        </h1>
       </div>
     );
   }
 
+  const nextPlayer = state.players.find((p) => p.id === getNextPlayerId());
+
   return (
     <>
       {!state.isOnline && <OfflineFallback />}
-      <BackgroundGradient
-        tier={state.tier}
-        playerColor={state.phase === 'question' && currentPlayer?.color ? currentPlayer.color : null}
-      />
+      <BackgroundGradient tier={state.tier} />
+      <GrainOverlay />
+
       {state.phase === 'landing' && <LandingScreen />}
       {state.phase === 'names' && <NameEntry />}
       {state.phase === 'lobby' && <Lobby send={send} />}
+
       {isGamePhase && (
         <PlayerStrip
           players={state.players}
@@ -126,172 +298,42 @@ function AppContent() {
           onEndSession={() => setShowEndConfirm(true)}
         />
       )}
-      {state.phase === 'number_pick' && state.questionsRemaining[state.tier]?.length > 0 && (
-        <NumberScroller
-          max={state.questionsRemaining[state.tier].length}
-          tier={state.tier}
-          onSelect={(number) => {
-            const tier = state.tier;
-            const question = state.questions.find(
-              (q) => q.tier === tier && q.tierNumber === number && state.questionsRemaining[tier].includes(q.id)
-            );
-            if (!question) return;
-            if (isRemote) {
-              send('select_number', { questionId: question.id, tier });
-            } else if (state.players.length === 2) {
-              const otherPlayer = state.players.find((p) => p.id !== state.lastAnswererId);
-              const answerer = otherPlayer || state.players[0];
-              dispatch({ type: 'SELECT_NUMBER', payload: { questionId: question.id, tier } });
-              dispatch({ type: 'SET_LAST_ANSWERER', payload: answerer.id });
-              dispatch({ type: 'SET_CURRENT_ANSWERER', payload: answerer.id });
-              dispatch({ type: 'SET_PHASE', payload: 'question' });
-            } else {
-              dispatch({ type: 'SELECT_NUMBER', payload: { questionId: question.id, tier } });
-              dispatch({ type: 'SET_PHASE', payload: 'bottle_spin' });
-            }
-          }}
-        />
-      )}
-      {state.phase === 'number_pick' && state.questionsRemaining[state.tier]?.length === 0 && (
-        <div style={{
-          position: 'fixed', inset: 0, display: 'flex', flexDirection: 'column',
-          alignItems: 'center', justifyContent: 'center', zIndex: 1, padding: '2rem', gap: '1rem',
-        }}>
-          <p style={{ fontFamily: 'var(--font-family)', fontSize: '1.2rem', color: '#fff' }}>
-            {state.tier < 3
-              ? 'All questions in this tier have been answered.'
-              : 'All questions have been answered!'}
-          </p>
-          {state.tier < 3 ? (
-            <button
-              onClick={() => {
-                const next = state.tier + 1;
-                dispatch({ type: 'UNLOCK_TIER', payload: next });
-                dispatch({ type: 'SET_TIER', payload: next });
-              }}
-              style={{
-                padding: '0.75rem 2rem', border: 'none', borderRadius: '24px',
-                background: 'rgba(255,255,255,0.2)', color: '#fff',
-                fontFamily: 'var(--font-family)', fontSize: '1rem', cursor: 'pointer',
-              }}
-            >
-              Advance to Tier {state.tier + 1}
-            </button>
-          ) : (
-            <button
-              onClick={() => dispatch({ type: 'SET_PHASE', payload: 'summary' })}
-              style={{
-                padding: '0.75rem 2rem', border: 'none', borderRadius: '24px',
-                background: 'rgba(255,255,255,0.2)', color: '#fff',
-                fontFamily: 'var(--font-family)', fontSize: '1rem', cursor: 'pointer',
-              }}
-            >
-              End Session
-            </button>
-          )}
-        </div>
-      )}
-      {state.phase === 'bottle_spin' && state.players.length > 2 && (
-        <BottleSpin
-          players={state.players}
-          excludeId={state.lastAnswererId}
-          onSelected={(playerId) => {
-            if (isRemote) {
-              send('bottle_spin_done', { selectedPlayerId: playerId });
-            } else {
-              dispatch({ type: 'SET_CURRENT_ANSWERER', payload: playerId });
-              dispatch({ type: 'SET_PHASE', payload: 'question' });
-            }
-          }}
-        />
-      )}
-      {state.phase === 'question' && currentQuestion && currentPlayer && (
+
+      {(state.phase === 'question' || state.phase === 'number_pick') && currentQuestion && currentPlayer && (
         <QuestionCard
           question={currentQuestion}
           playerName={currentPlayer.name}
-          playerColor={currentPlayer.color}
+          tier={state.tier}
           passesRemaining={currentPlayer.passesRemaining}
-          isCurrentPlayer={!isRemote || state.currentAnswererId === state.roomCode || true}
-          onAnswered={() => {
-            if (isRemote) {
-              send('answer_given', {
-                playerId: currentPlayer.id,
-                questionId: currentQuestion.id,
-                tier: state.tier,
-              });
-            } else {
-              dispatch({
-                type: 'RECORD_ANSWER',
-                payload: { playerId: currentPlayer.id, questionId: currentQuestion.id, tier: state.tier },
-              });
-              const allAboveThreshold = state.players.every((p) => {
-                const adjusted = p.id === currentPlayer.id
-                  ? { ...p, answersPerTier: { ...p.answersPerTier, [state.tier]: p.answersPerTier[state.tier] + 1 } }
-                  : p;
-                return adjusted.answersPerTier[state.tier] >= 2;
-              });
-              if (allAboveThreshold && state.tier < 3) {
-                dispatch({ type: 'SET_PHASE', payload: 'tier_prompt' });
-              } else {
-                dispatch({ type: 'SET_PHASE', payload: 'number_pick' });
-              }
-            }
-          }}
-          onPass={() => {
-            if (isRemote) {
-              send('pass_question', {
-                playerId: currentPlayer.id,
-                questionId: currentQuestion.id,
-                tier: state.tier,
-              });
-            } else {
-              dispatch({
-                type: 'USE_PASS',
-                payload: { playerId: currentPlayer.id, questionId: currentQuestion.id, tier: state.tier },
-              });
-              dispatch({ type: 'SET_PHASE', payload: 'number_pick' });
-            }
-          }}
+          onAnswered={handleAnswered}
+          onPass={handlePass}
         />
       )}
+
+      {state.phase === 'handoff' && currentPlayer && (
+        <HandoffScreen
+          playerName={currentPlayer.name}
+          onContinue={continueFromHandoff}
+        />
+      )}
+
       {state.phase === 'tier_prompt' && (
         <TierProgression
           currentTier={state.tier}
           nextTier={state.tier < 3 ? state.tier + 1 : null}
           players={state.players}
-          onGoDeeper={() => {
-            if (isRemote) {
-              send('tier_decision', { decision: 'deeper' });
-            } else {
-              const next = state.tier + 1;
-              dispatch({ type: 'UNLOCK_TIER', payload: next });
-              dispatch({ type: 'SET_TIER', payload: next });
-              dispatch({ type: 'SET_PHASE', payload: 'number_pick' });
-            }
-          }}
-          onStay={() => {
-            if (isRemote) {
-              send('tier_decision', { decision: 'stay' });
-            } else {
-              dispatch({ type: 'SET_PHASE', payload: 'number_pick' });
-            }
-          }}
-          onManualUnlock={(tier) => {
-            if (isRemote) {
-              send('tier_decision', { decision: 'deeper' });
-            } else {
-              dispatch({ type: 'UNLOCK_TIER', payload: tier });
-              dispatch({ type: 'SET_TIER', payload: tier });
-              dispatch({ type: 'SET_PHASE', payload: 'number_pick' });
-            }
-          }}
+          onGoDeeper={handleTierGoDeeper}
+          onStay={handleTierStay}
+          onManualUnlock={handleTierManualUnlock}
         />
       )}
+
       {state.phase === 'summary' && (
         <SessionSummary
           players={state.players}
           tiersReached={Math.max(...Object.entries(state.tierUnlocked).filter(([, v]) => v).map(([k]) => Number(k)), 1)}
           totalQuestions={state.players.reduce((sum, p) => sum + p.questionsAnswered.length, 0)}
+          tier={state.tier}
           onPlayAgain={() => {
             dispatch({ type: 'NEW_GAME' });
             if (isRemote) send('start_game');
@@ -301,6 +343,7 @@ function AppContent() {
           }}
         />
       )}
+
       {showEndConfirm && (
         <ConfirmModal
           title="End the session?"
@@ -318,15 +361,17 @@ function AppContent() {
           onCancel={() => setShowEndConfirm(false)}
         />
       )}
+
       {state.disconnected && (
         <div style={{
           position: 'fixed', inset: 0, zIndex: 9999,
           display: 'flex', alignItems: 'center', justifyContent: 'center',
-          background: 'rgba(0,0,0,0.7)', backdropFilter: 'blur(4px)',
+          background: 'rgba(15,12,10,0.4)', backdropFilter: 'blur(4px)',
         }}>
+          <GrainOverlay />
           <p style={{
-            fontFamily: 'var(--font-family)', fontSize: '1.1rem',
-            color: '#fff', textAlign: 'center',
+            fontFamily: 'var(--font-sans)', fontSize: '1rem',
+            color: 'var(--cream)', textAlign: 'center', fontWeight: 300,
           }}>
             Reconnecting...
           </p>

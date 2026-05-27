@@ -11,120 +11,149 @@
 }
 
 .heading {
-  font-family: var(--font-family);
-  font-size: 1.75rem;
-  color: #fff;
+  font-family: var(--font-serif);
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  color: var(--charcoal);
   margin-bottom: 0.5rem;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  font-weight: 400;
+  text-align: center;
+}
+
+.heading.dark {
+  color: var(--cream);
 }
 
 .totalStat {
-  font-family: var(--font-family);
-  font-size: 0.95rem;
-  color: rgba(255, 255, 255, 0.6);
-  margin-bottom: 1.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  color: var(--warm-gray);
+  font-weight: 300;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.totalStat.dark {
+  color: rgba(237, 230, 220, 0.7);
 }
 
 .totalStat strong {
-  color: #fff;
+  color: var(--charcoal);
+  font-weight: 500;
+}
+
+.totalStat.dark strong {
+  color: var(--cream);
 }
 
 .playerList {
   width: 100%;
-  max-width: 400px;
-  margin-bottom: 1.25rem;
-}
-
-.playerCard {
-  background: rgba(255, 255, 255, 0.06);
-  border-radius: 14px;
-  padding: 0.9rem 1.1rem;
-  margin-bottom: 0.5rem;
-}
-
-.playerName {
-  font-family: var(--font-family);
-  font-size: 1rem;
-  color: #fff;
-  margin-bottom: 0.4rem;
-}
-
-.stats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.tierStat,
-.totalAnswered,
-.passesStat {
-  font-family: var(--font-family);
-  font-size: 0.75rem;
-  color: rgba(255, 255, 255, 0.45);
-  background: rgba(255, 255, 255, 0.04);
-  padding: 0.2rem 0.5rem;
-  border-radius: 6px;
-}
-
-.totalAnswered {
-  color: rgba(255, 255, 255, 0.65);
-}
-
-.tierBadge {
-  font-family: var(--font-family);
-  font-size: 0.85rem;
-  color: rgba(255, 255, 255, 0.5);
+  max-width: 340px;
   margin-bottom: 1.5rem;
 }
 
-.tierBadge strong {
-  color: #fff;
+.playerRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid rgba(58, 50, 40, 0.08);
 }
 
-.buttons {
+.playerName {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  color: var(--charcoal);
+}
+
+.playerName.dark {
+  color: var(--cream);
+}
+
+.stats {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  color: var(--warm-gray);
+}
+
+.stats.dark {
+  color: rgba(237, 230, 220, 0.6);
+}
+
+.tierNote {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--warm-gray);
+  margin-bottom: 2rem;
+  font-weight: 300;
+}
+
+.tierNote.dark {
+  color: rgba(237, 230, 220, 0.6);
+}
+
+.tierNote strong {
+  color: var(--charcoal);
+  font-weight: 500;
+}
+
+.tierNote.dark strong {
+  color: var(--cream);
+}
+
+.actions {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.6rem;
   width: 100%;
   max-width: 260px;
 }
 
-.playAgainButton {
+.primaryBtn {
   padding: 0.85rem 2rem;
-  border: none;
-  border-radius: 24px;
-  background: rgba(255, 255, 255, 0.2);
-  color: #fff;
-  font-family: var(--font-family);
-  font-size: 1rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: transform 0.2s, background 0.2s;
-}
-
-.playAgainButton:hover {
-  transform: scale(1.03);
-  background: rgba(255, 255, 255, 0.3);
-}
-
-.playAgainButton:active {
-  transform: scale(0.97);
-}
-
-.exitButton {
-  padding: 0.65rem 2rem;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 24px;
+  border: 1px solid rgba(58, 50, 40, 0.25);
+  border-radius: 999px;
   background: transparent;
-  color: rgba(255, 255, 255, 0.5);
-  font-family: var(--font-family);
-  font-size: 0.85rem;
+  color: var(--charcoal);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
   cursor: pointer;
-  transition: transform 0.2s, color 0.2s;
+  transition: all 0.3s ease;
+  letter-spacing: 0.05em;
 }
 
-.exitButton:hover {
-  color: #fff;
-  border-color: rgba(255, 255, 255, 0.4);
-  transform: scale(1.03);
+.primaryBtn:hover {
+  background: rgba(58, 50, 40, 0.06);
+}
+
+.primaryBtn.darkBtn {
+  border-color: rgba(237, 230, 220, 0.3);
+  color: var(--cream);
+}
+
+.primaryBtn.darkBtn:hover {
+  background: rgba(237, 230, 220, 0.08);
+}
+
+.secondaryBtn {
+  padding: 0.65rem 2rem;
+  border: none;
+  background: transparent;
+  color: var(--warm-gray);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: color 0.2s;
+  letter-spacing: 0.05em;
+}
+
+.secondaryBtn:hover {
+  color: var(--charcoal);
+}
+
+.secondaryBtn.darkSecondary {
+  color: rgba(237, 230, 220, 0.5);
+}
+
+.secondaryBtn.darkSecondary:hover {
+  color: var(--cream);
 }

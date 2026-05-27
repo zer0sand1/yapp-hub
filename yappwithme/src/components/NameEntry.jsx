@@ -18,7 +18,7 @@ function NameEntry() {
   };
 
   const startGame = () => {
-    dispatch({ type: 'SET_PHASE', payload: 'number_pick' });
+    dispatch({ type: 'SET_PHASE', payload: 'question' });
   };
 
   const goBack = () => {
@@ -33,10 +33,11 @@ function NameEntry() {
   return (
     <div className={styles.container}>
       <button className={styles.backButton} onClick={goBack}>
-        ← Back
+        Back
       </button>
 
-      <h2 className={styles.heading}>Who's playing?</h2>
+      <h2 className={styles.heading}>Who is here?</h2>
+      <p className={styles.subheading}>Add everyone who will pass the phone.</p>
 
       <div className={styles.inputRow}>
         <input
@@ -58,14 +59,16 @@ function NameEntry() {
           <li key={p.id} className={styles.playerRow}>
             <span className={styles.playerName}>{p.name}</span>
             <button className={styles.removeButton} onClick={() => removePlayer(p.id)}>
-              ✕
+              Remove
             </button>
           </li>
         ))}
       </ul>
 
       {state.players.length > 0 && (
-        <p className={styles.count}>{state.players.length} player{state.players.length !== 1 ? 's' : ''} added</p>
+        <p className={styles.count}>
+          {state.players.length} player{state.players.length !== 1 ? 's' : ''}
+        </p>
       )}
 
       <button
@@ -73,7 +76,7 @@ function NameEntry() {
         onClick={startGame}
         disabled={state.players.length < 2}
       >
-        Start Game
+        Begin
       </button>
     </div>
   );

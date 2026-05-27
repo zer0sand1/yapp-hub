@@ -127,7 +127,7 @@ describe('Full Pass & Play game flow', () => {
     state = gameReducer(state, { type: 'SET_PHASE', payload: 'summary' });
 
     state = gameReducer(state, { type: 'NEW_GAME' });
-    expect(state.phase).toBe('number_pick');
+    expect(state.phase).toBe('question');
     expect(state.players).toHaveLength(3);
     expect(state.tier).toBe(1);
     expect(state.questionsRemaining[1]).toHaveLength(3);

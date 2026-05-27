@@ -1,14 +1,14 @@
 import { createContext, useContext, useReducer } from 'react';
 
 const PLAYER_GRADIENTS = [
-  { gradient: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)', accent: '#667eea' },
-  { gradient: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)', accent: '#f093fb' },
-  { gradient: 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)', accent: '#4facfe' },
-  { gradient: 'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)', accent: '#43e97b' },
-  { gradient: 'linear-gradient(135deg, #fa709a 0%, #fee140 100%)', accent: '#fa709a' },
-  { gradient: 'linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%)', accent: '#a18cd1' },
-  { gradient: 'linear-gradient(135deg, #fccb90 0%, #d57eeb 100%)', accent: '#d57eeb' },
-  { gradient: 'linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%)', accent: '#8ec5fc' },
+  { gradient: 'linear-gradient(135deg, #c4907a 0%, #a65d48 100%)', accent: '#c4907a' },
+  { gradient: 'linear-gradient(135deg, #8a7e72 0%, #6b6156 100%)', accent: '#8a7e72' },
+  { gradient: 'linear-gradient(135deg, #b8a898 0%, #9a8a78 100%)', accent: '#b8a898' },
+  { gradient: 'linear-gradient(135deg, #7a6e68 0%, #5a5048 100%)', accent: '#7a6e68' },
+  { gradient: 'linear-gradient(135deg, #a08070 0%, #806048 100%)', accent: '#a08070' },
+  { gradient: 'linear-gradient(135deg, #9a8a7a 0%, #7a6a5a 100%)', accent: '#9a8a7a' },
+  { gradient: 'linear-gradient(135deg, #b09888 0%, #907868 100%)', accent: '#b09888' },
+  { gradient: 'linear-gradient(135deg, #8a7a6a 0%, #6a5a4a 100%)', accent: '#8a7a6a' },
 ];
 
 const GameContext = createContext(null);
@@ -24,7 +24,6 @@ const initialState = {
   tierUnlocked: { 1: true, 2: false, 3: false },
   questions: [],
   questionsRemaining: { 1: [], 2: [], 3: [] },
-  questionIndex: { 1: 1, 2: 1, 3: 1 },
   isOnline: true,
   isLoading: true,
   roomCode: null,
@@ -100,6 +99,34 @@ function gameReducer(state, action) {
       };
     }
 
+    case 'NEXT_QUESTION': {
+      const tier = action.payload?.tier || state.tier;
+      const remaining = state.questionsRemaining[tier];
+      if (!remaining || remaining.length === 0) {
+        return { ...state };
+      }
+      const randomIndex = Math.floor(Math.random() * remaining.length);
+      const questionId = remaining[randomIndex];
+      const newRemaining = remaining.filter((id) => id !== questionId);
+      return {
+        ...state,
+        currentQuestionId: questionId,
+        questionsRemaining: {
+          ...state.questionsRemaining,
+          [tier]: newRemaining,
+        },
+      };
+    }
+
+    case 'CYCLE_NEXT_PLAYER': {
+      const { nextPlayerId } = action.payload;
+      return {
+        ...state,
+        currentAnswererId: nextPlayerId,
+        lastAnswererId: state.currentAnswererId,
+      };
+    }
+
     case 'RECORD_ANSWER': {
       const { playerId, questionId, tier } = action.payload;
       const players = state.players.map((p) => {
@@ -164,12 +191,6 @@ function gameReducer(state, action) {
     case 'SET_LOADING':
       return { ...state, isLoading: action.payload };
 
-    case 'SET_QUESTION_INDEX':
-      return {
-        ...state,
-        questionIndex: { ...state.questionIndex, ...action.payload },
-      };
-
     case 'RESET_GAME':
       return {
         ...initialState,
@@ -187,7 +208,7 @@ function gameReducer(state, action) {
       return {
         ...initialState,
         mode: state.mode,
-        phase: 'number_pick',
+        phase: 'question',
         isLoading: false,
         players: state.players,
         questions: state.questions,

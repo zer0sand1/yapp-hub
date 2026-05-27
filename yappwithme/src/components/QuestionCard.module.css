@@ -2,12 +2,13 @@
   position: fixed;
   inset: 0;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   z-index: 1;
-  padding: 1.5rem;
+  padding: 2rem;
   opacity: 0;
-  transition: opacity 0.4s ease;
+  transition: opacity 0.6s ease;
 }
 
 .visible {
@@ -15,111 +16,120 @@
 }
 
 .waiting {
-  font-family: var(--font-family);
+  font-family: var(--font-sans);
   font-size: 1rem;
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--warm-gray);
 }
 
-.card {
-  width: 100%;
-  max-width: min(560px, 90vw);
-  background: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(12px);
-  border: 1.5px solid rgba(255, 255, 255, 0.15);
-  border-radius: 24px;
-  padding: clamp(1.25rem, 3vw, 2.5rem) clamp(1.25rem, 3vw, 2.25rem);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
+.meta {
+  font-family: var(--font-sans);
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--warm-gray);
+  margin-bottom: 2rem;
 }
 
-.playerName {
-  font-family: var(--font-family);
-  font-size: clamp(0.9rem, 2vw, 1.15rem);
-  font-weight: 600;
-  margin-bottom: 0.5rem;
-}
-
-.questionNumber {
-  font-family: var(--font-family);
-  font-size: clamp(0.7rem, 1.5vw, 0.85rem);
-  color: rgba(255, 255, 255, 0.35);
-  margin-bottom: clamp(0.75rem, 2vw, 1.5rem);
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-}
-
-.moodDot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  flex-shrink: 0;
+.meta.dark {
+  color: rgba(237, 230, 220, 0.5);
 }
 
 .questionText {
-  font-family: var(--font-family);
-  font-size: clamp(1.1rem, 3vw, 1.75rem);
-  color: #fff;
-  line-height: 1.6;
-  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.2);
-  margin-bottom: clamp(1.25rem, 3vw, 2.25rem);
-  max-width: 520px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 5vw, 2.6rem);
+  color: var(--charcoal);
+  text-align: center;
+  max-width: 68ch;
+  line-height: 1.45;
+  font-weight: 400;
+  letter-spacing: -0.01em;
 }
 
-.buttons {
+.questionText.dark {
+  color: var(--cream);
+}
+
+.divider {
+  width: 40px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--terracotta), transparent);
+  margin: 2rem auto;
+  opacity: 0.5;
+}
+
+.playerLabel {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  color: var(--sienna);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 2.5rem;
+}
+
+.playerLabel.dark {
+  color: var(--terracotta);
+}
+
+.actions {
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
   width: 100%;
-  max-width: 280px;
+  max-width: 260px;
 }
 
-.answerButton {
+.answerBtn {
   padding: 0.8rem 1.5rem;
-  border: none;
-  border-radius: 24px;
-  color: #fff;
-  font-family: var(--font-family);
-  font-size: clamp(0.9rem, 1.5vw, 1.05rem);
-  font-weight: 700;
-  cursor: pointer;
-  transition: transform 0.2s, opacity 0.2s;
-}
-
-.answerButton:hover {
-  transform: scale(1.03);
-  opacity: 0.9;
-}
-
-.answerButton:active {
-  transform: scale(0.97);
-}
-
-.passButton {
-  padding: 0.65rem 1.5rem;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 24px;
+  border: 1px solid rgba(58, 50, 40, 0.25);
+  border-radius: 999px;
   background: transparent;
-  color: rgba(255, 255, 255, 0.6);
-  font-family: var(--font-family);
-  font-size: clamp(0.8rem, 1.3vw, 0.9rem);
+  color: var(--charcoal);
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 400;
   cursor: pointer;
-  transition: transform 0.2s, color 0.2s, border-color 0.2s;
+  transition: all 0.3s ease;
+  letter-spacing: 0.05em;
 }
 
-.passButton:hover:not(:disabled) {
-  transform: scale(1.03);
-  color: rgba(255, 255, 255, 0.8);
-  border-color: rgba(255, 255, 255, 0.3);
+.answerBtn:hover {
+  background: rgba(58, 50, 40, 0.06);
 }
 
-.passButton:active:not(:disabled) {
-  transform: scale(0.97);
+.answerBtn.darkBtn {
+  border-color: rgba(237, 230, 220, 0.3);
+  color: var(--cream);
 }
 
-.passButton:disabled {
+.answerBtn.darkBtn:hover {
+  background: rgba(237, 230, 220, 0.08);
+}
+
+.passBtn {
+  padding: 0.6rem 1.5rem;
+  border: none;
+  background: transparent;
+  color: var(--warm-gray);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: color 0.2s;
+  letter-spacing: 0.05em;
+}
+
+.passBtn:hover:not(:disabled) {
+  color: var(--charcoal);
+}
+
+.passBtn.darkPass {
+  color: rgba(237, 230, 220, 0.85);
+}
+
+.passBtn.darkPass:hover:not(:disabled) {
+  color: var(--cream);
+}
+
+.passBtn:disabled {
   opacity: 0.35;
   cursor: default;
 }

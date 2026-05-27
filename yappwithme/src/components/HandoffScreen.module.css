@@ -1,0 +1,50 @@
+.container {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  padding: 2rem;
+  cursor: pointer;
+  animation: fadeIn 0.6s ease;
+}
+
+.label {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  color: var(--warm-gray);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  animation: breathe 4s ease-in-out infinite;
+}
+
+.name {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  color: var(--charcoal);
+  text-align: center;
+  animation: breathe 4s ease-in-out infinite;
+  font-weight: 400;
+}
+
+.hint {
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  color: var(--warm-gray);
+  margin-top: 2.5rem;
+  opacity: 0.5;
+  letter-spacing: 0.1em;
+}
+
+@keyframes breathe {
+  0%, 100% { opacity: 0.6; transform: scale(0.98); }
+  50% { opacity: 1; transform: scale(1.02); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

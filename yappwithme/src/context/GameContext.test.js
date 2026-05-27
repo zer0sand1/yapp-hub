@@ -201,7 +201,7 @@ describe('GameContext reducer', () => {
         questionsRemaining: { 1: [], 2: [], 3: [] },
       });
       const result = gameReducer(s, { type: 'NEW_GAME' });
-      expect(result.phase).toBe('number_pick');
+      expect(result.phase).toBe('question');
       expect(result.mode).toBe('local');
       expect(result.players).toHaveLength(2);
       expect(result.tier).toBe(1);

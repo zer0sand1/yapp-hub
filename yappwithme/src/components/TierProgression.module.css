@@ -1,153 +1,132 @@
-.overlay {
+.container {
   position: fixed;
   inset: 0;
   z-index: 30;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(0, 0, 0, 0.55);
-  backdrop-filter: blur(4px);
-  padding: 2rem;
-  animation: fadeIn 0.3s ease;
-}
-
-.modal {
-  width: 100%;
-  max-width: 440px;
-  background: rgba(30, 30, 50, 0.95);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 24px;
-  padding: 2rem 1.5rem;
-  display: flex;
   flex-direction: column;
   align-items: center;
-  text-align: center;
-  animation: slideUp 0.35s ease;
+  justify-content: center;
+  padding: 2rem;
+  animation: fadeIn 0.6s ease;
 }
 
-.heading {
-  font-family: var(--font-family);
-  font-size: 1.5rem;
-  color: #fff;
+.label {
+  font-family: var(--font-sans);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--warm-gray);
+  margin-bottom: 0.8rem;
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  color: var(--charcoal);
+  text-align: center;
+  line-height: 1.2;
+  font-weight: 400;
   margin-bottom: 0.75rem;
 }
 
-.summary {
-  font-family: var(--font-family);
-  font-size: 0.9rem;
-  color: rgba(255, 255, 255, 0.6);
-  margin-bottom: 1.25rem;
-  max-width: 320px;
+.desc {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--warm-gray);
+  max-width: 300px;
+  text-align: center;
+  line-height: 1.6;
+  margin-bottom: 2rem;
+  font-weight: 300;
 }
 
 .playerList {
   width: 100%;
-  margin-bottom: 1.5rem;
+  max-width: 320px;
+  margin-bottom: 2rem;
 }
 
 .playerRow {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0.5rem 0.75rem;
-  margin-bottom: 0.3rem;
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.04);
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(58, 50, 40, 0.08);
 }
 
 .playerName {
-  font-family: var(--font-family);
+  font-family: var(--font-sans);
   font-size: 0.85rem;
-  color: #fff;
-  font-weight: 600;
+  color: var(--charcoal);
 }
 
-.playerAnswers {
-  display: flex;
-  gap: 0.5rem;
+.answers {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  color: var(--warm-gray);
+  letter-spacing: 0.05em;
 }
 
-.tierStat {
-  font-family: var(--font-family);
-  font-size: 0.75rem;
-  color: rgba(255, 255, 255, 0.4);
-}
-
-.buttons {
+.actions {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.6rem;
   width: 100%;
-  max-width: 280px;
+  max-width: 260px;
   margin-bottom: 0.75rem;
 }
 
-.goDeeperButton {
+.primaryBtn {
   padding: 0.8rem 1.5rem;
-  border: none;
-  border-radius: 24px;
-  color: #fff;
-  font-family: var(--font-family);
-  font-size: 0.95rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: transform 0.2s, opacity 0.2s;
-}
-
-.goDeeperButton:hover {
-  transform: scale(1.03);
-  opacity: 0.9;
-}
-
-.goDeeperButton:active {
-  transform: scale(0.97);
-}
-
-.stayButton {
-  padding: 0.65rem 1.5rem;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 24px;
+  border: 1px solid rgba(58, 50, 40, 0.25);
+  border-radius: 999px;
   background: transparent;
-  color: rgba(255, 255, 255, 0.6);
-  font-family: var(--font-family);
+  color: var(--charcoal);
+  font-family: var(--font-sans);
   font-size: 0.85rem;
   cursor: pointer;
-  transition: transform 0.2s, color 0.2s;
+  transition: all 0.3s ease;
+  letter-spacing: 0.05em;
 }
 
-.stayButton:hover {
-  color: #fff;
-  border-color: rgba(255, 255, 255, 0.4);
-  transform: scale(1.03);
+.primaryBtn:hover {
+  background: rgba(58, 50, 40, 0.06);
 }
 
-.note {
-  font-family: var(--font-family);
-  font-size: 0.75rem;
-  color: rgba(255, 255, 255, 0.3);
-  margin-bottom: 0.5rem;
-}
-
-.manualUnlock {
-  background: none;
+.secondaryBtn {
+  padding: 0.65rem 1.5rem;
   border: none;
-  color: rgba(255, 255, 255, 0.3);
-  font-family: var(--font-family);
-  font-size: 0.75rem;
+  background: transparent;
+  color: var(--warm-gray);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
   cursor: pointer;
   transition: color 0.2s;
+  letter-spacing: 0.05em;
 }
 
-.manualUnlock:hover {
-  color: rgba(255, 255, 255, 0.6);
+.secondaryBtn:hover {
+  color: var(--charcoal);
+}
+
+.manualBtn {
+  background: none;
+  border: none;
+  color: var(--warm-gray);
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  cursor: pointer;
+  transition: color 0.2s;
+  letter-spacing: 0.05em;
+  opacity: 0.6;
+}
+
+.manualBtn:hover {
+  color: var(--charcoal);
+  opacity: 1;
 }
 
 @keyframes fadeIn {
   from { opacity: 0; }
   to { opacity: 1; }
-}
-
-@keyframes slideUp {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
 }

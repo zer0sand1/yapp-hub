@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
-import moodConfig from '../data/moodConfig.json';
+import tierConfig from '../data/tierConfig.json';
 import styles from './QuestionCard.module.css';
 
-function QuestionCard({ question, playerName, playerColor, passesRemaining, onAnswered, onPass }) {
+function QuestionCard({ question, playerName, tier, passesRemaining, onAnswered, onPass }) {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -18,38 +18,36 @@ function QuestionCard({ question, playerName, playerColor, passesRemaining, onAn
     );
   }
 
-  const moodColors = moodConfig.moods[question.mood] || moodConfig.moods.reflective;
-  const accentColor = playerColor?.accent || 'rgba(255,255,255,0.15)';
+  const tierInfo = tierConfig[tier] || tierConfig[1];
+  const isDark = tier === 3;
 
   return (
     <div className={`${styles.container} ${visible ? styles.visible : ''}`}>
-      <div className={styles.card} style={{ borderColor: accentColor }}>
-        <p className={styles.playerName} style={{ color: accentColor }}>{playerName}&rsquo;s turn</p>
+      <p className={`${styles.meta} ${isDark ? styles.dark : ''}`}>
+        {tierInfo.name} · Question
+      </p>
 
-        <div className={styles.questionNumber}>
-          <span className={styles.moodDot} style={{ background: moodColors.primary }} />
-          Question #{question.tierNumber}
-        </div>
+      <p className={`${styles.questionText} ${isDark ? styles.dark : ''}`}>
+        {question.text}
+      </p>
 
-        <p className={styles.questionText}>{question.text}</p>
+      <div className={styles.divider} />
 
-        <div className={styles.buttons}>
-          <button
-            className={styles.answerButton}
-            style={{ background: `linear-gradient(135deg, ${accentColor}, ${accentColor}dd)` }}
-            onClick={onAnswered}
-          >
-            Answer Given
-          </button>
-          <button
-            className={styles.passButton}
-            onClick={onPass}
-            disabled={passesRemaining === 0}
-            style={{ borderColor: accentColor }}
-          >
-            {passesRemaining > 0 ? `Pass (${passesRemaining} left)` : 'No passes left'}
-          </button>
-        </div>
+      <p className={`${styles.playerLabel} ${isDark ? styles.dark : ''}`}>
+        {playerName} reads this aloud
+      </p>
+
+      <div className={styles.actions}>
+        <button className={`${styles.answerBtn} ${isDark ? styles.darkBtn : ''}`} onClick={onAnswered}>
+          Answer Given
+        </button>
+        <button
+          className={`${styles.passBtn} ${isDark ? styles.darkPass : ''}`}
+          onClick={onPass}
+          disabled={passesRemaining === 0}
+        >
+          {passesRemaining > 0 ? `Pass (${passesRemaining} left)` : 'No passes left'}
+        </button>
       </div>
     </div>
   );

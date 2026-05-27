@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>yappwithme — Palette: Stone & Fire</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; overflow: hidden; }
+
+:root {
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Inter', sans-serif;
+  --stone: #d8cfc4;
+  --terracotta: #c4907a;
+  --sienna: #a65d48;
+  --indigo: #3d3a5c;
+  --espresso: #2a1e1a;
+  --ink: #0f0c0a;
+  --charcoal: #3a3228;
+  --warm-gray: #7a7068;
+}
+
+/* Grain overlay */
+.grain {
+  position: fixed; inset: 0; pointer-events: none; z-index: 1000;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+.screen {
+  position: fixed; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; padding: 2rem;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.screen.hidden { opacity: 0; pointer-events: none; transform: scale(0.98); }
+
+/* === LANDING === */
+.landing-bg {
+  background: linear-gradient(180deg, #e8e0d8 0%, #d8cfc4 50%, #c4a898 100%);
+}
+.landing-title {
+  font-family: var(--font-serif); font-size: clamp(2.5rem, 8vw, 4.5rem);
+  color: var(--charcoal); font-weight: 400; letter-spacing: -0.02em;
+  text-align: center; line-height: 1.1; margin-bottom: 1rem;
+}
+.landing-title em { font-style: italic; color: #a65d48; }
+.landing-sub {
+  font-family: var(--font-sans); font-size: clamp(0.85rem, 2vw, 1.05rem);
+  color: var(--warm-gray); font-weight: 300; text-align: center;
+  max-width: 320px; line-height: 1.6; margin-bottom: 3rem;
+}
+.landing-btn {
+  font-family: var(--font-sans); font-size: 0.9rem; font-weight: 400;
+  color: var(--charcoal); background: transparent;
+  border: 1px solid rgba(58,50,40,0.25); padding: 14px 40px;
+  border-radius: 999px; cursor: pointer; transition: all 0.4s ease;
+  letter-spacing: 0.05em; text-transform: uppercase;
+}
+.landing-btn:hover { background: rgba(58,50,40,0.06); border-color: rgba(58,50,40,0.5); }
+.landing-hint {
+  font-family: var(--font-sans); font-size: 0.7rem; color: var(--warm-gray);
+  margin-top: 2rem; opacity: 0.6; letter-spacing: 0.1em; text-transform: uppercase;
+}
+
+/* === QUESTION === */
+.question-bg-1 {
+  background: linear-gradient(160deg, #ede6dc 0%, #d8cfc4 40%, #c4a898 100%);
+}
+.question-bg-2 {
+  background: linear-gradient(160deg, #c4907a 0%, #a65d48 40%, #3d3a5c 100%);
+}
+.question-bg-3 {
+  background: linear-gradient(160deg, #2a1e1a 0%, #3d2e28 50%, #0f0c0a 100%);
+}
+.question-meta {
+  font-family: var(--font-sans); font-size: 0.65rem; text-transform: uppercase;
+  letter-spacing: 0.15em; color: var(--warm-gray); margin-bottom: 2rem;
+}
+.question-bg-2 .question-meta { color: rgba(237,230,220,0.6); }
+.question-bg-3 .question-meta { color: rgba(232,224,216,0.5); }
+.question-text {
+  font-family: var(--font-serif); font-size: clamp(1.6rem, 5vw, 2.8rem);
+  color: var(--charcoal); text-align: center; max-width: 70ch;
+  line-height: 1.45; font-weight: 400; letter-spacing: -0.01em;
+}
+.question-bg-2 .question-text { color: #ede6dc; }
+.question-bg-3 .question-text { color: var(--stone); }
+.question-text em { font-style: italic; }
+.question-player {
+  font-family: var(--font-sans); font-size: 0.75rem; margin-top: 3rem;
+  color: #a65d48; letter-spacing: 0.1em; text-transform: uppercase;
+}
+.question-bg-2 .question-player { color: #d8b8a0; }
+.question-bg-3 .question-player { color: #c4907a; }
+.tap-hint {
+  font-family: var(--font-sans); font-size: 0.65rem; color: var(--warm-gray);
+  margin-top: 2.5rem; opacity: 0.5; letter-spacing: 0.1em;
+}
+.question-bg-2 .tap-hint { color: rgba(237,230,220,0.5); }
+.question-bg-3 .tap-hint { color: rgba(232,224,216,0.4); }
+
+/* === HANDOFF === */
+.handoff-name {
+  font-family: var(--font-serif); font-size: clamp(2rem, 6vw, 3.5rem);
+  color: var(--charcoal); text-align: center; animation: breathe 4s ease-in-out infinite;
+}
+.handoff-sub {
+  font-family: var(--font-sans); font-size: 0.8rem; color: var(--warm-gray);
+  margin-top: 1rem; letter-spacing: 0.1em; text-transform: uppercase;
+}
+@keyframes breathe {
+  0%, 100% { opacity: 0.6; transform: scale(0.98); }
+  50% { opacity: 1; transform: scale(1.02); }
+}
+
+/* === TIER TRANSITION === */
+.tier-label {
+  font-family: var(--font-sans); font-size: 0.65rem; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--warm-gray); margin-bottom: 1rem;
+}
+.tier-title {
+  font-family: var(--font-serif); font-size: clamp(1.8rem, 5vw, 3rem);
+  color: var(--charcoal); text-align: center; line-height: 1.2;
+}
+.tier-desc {
+  font-family: var(--font-sans); font-size: 0.85rem; color: var(--warm-gray);
+  max-width: 280px; text-align: center; line-height: 1.6; margin-top: 1rem;
+}
+
+.nav {
+  position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 0.5rem; z-index: 500;
+}
+.nav button {
+  font-family: var(--font-sans); font-size: 0.65rem; padding: 6px 14px;
+  border: 1px solid rgba(58,50,40,0.2); background: rgba(255,255,255,0.4);
+  border-radius: 999px; cursor: pointer; color: var(--charcoal);
+}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+
+<!-- Screen 1: Landing -->
+<div class="screen landing-bg" id="s1">
+  <h1 class="landing-title">yapp<br><em>with me</em></h1>
+  <p class="landing-sub">Questions worth passing the phone for. No small talk. No appspeak. Just words that open people up.</p>
+  <button class="landing-btn" onclick="go(2)">Begin</button>
+  <p class="landing-hint">Pass &amp; Play · Play Remotely</p>
+</div>
+
+<!-- Screen 2: Question Tier 1 (Dawn - stone) -->
+<div class="screen question-bg-1 hidden" id="s2">
+  <p class="question-meta">Dawn · Question 12</p>
+  <p class="question-text">What is something you have changed your mind about in the last year?</p>
+  <p class="question-player">Ethan reads this aloud</p>
+  <p class="tap-hint">Tap to answer · Pass to skip</p>
+</div>
+
+<!-- Screen 3: Handoff -->
+<div class="screen landing-bg hidden" id="s3">
+  <p class="handoff-sub">Pass the phone to</p>
+  <h2 class="handoff-name">Céline</h2>
+  <p class="handoff-sub" style="margin-top:2rem;opacity:0.5;">Tap anywhere when ready</p>
+</div>
+
+<!-- Screen 4: Question Tier 2 (Twilight - sienna to indigo) -->
+<div class="screen question-bg-2 hidden" id="s4">
+  <p class="question-meta">Twilight · Question 8</p>
+  <p class="question-text">When did you last feel truly seen by another person?</p>
+  <p class="question-player">Céline reads this aloud</p>
+  <p class="tap-hint">Tap to answer · Pass to skip</p>
+</div>
+
+<!-- Screen 5: Tier Transition -->
+<div class="screen landing-bg hidden" id="s5">
+  <p class="tier-label">The conversation deepens</p>
+  <h2 class="tier-title">Nightfall</h2>
+  <p class="tier-desc">The questions now ask for something tender. You can stay here, or you can go further together.</p>
+  <button class="landing-btn" style="margin-top:2rem;" onclick="go(6)">Continue</button>
+</div>
+
+<!-- Screen 6: Question Tier 3 (Night - espresso) -->
+<div class="screen question-bg-3 hidden" id="s6">
+  <p class="question-meta">Night · Question 3</p>
+  <p class="question-text">What is a truth about yourself that you have never said out loud?</p>
+  <p class="question-player">Ethan reads this aloud</p>
+  <p class="tap-hint">Tap to answer · Pass to skip</p>
+</div>
+
+<div class="nav">
+  <button onclick="go(1)">1 Landing</button>
+  <button onclick="go(2)">2 Q-Dawn</button>
+  <button onclick="go(3)">3 Handoff</button>
+  <button onclick="go(4)">4 Q-Twilight</button>
+  <button onclick="go(5)">5 Transition</button>
+  <button onclick="go(6)">6 Q-Night</button>
+</div>
+
+<script>
+function go(n) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.add('hidden'));
+  document.getElementById('s'+n).classList.remove('hidden');
+}
+</script>
+</body>
+</html>

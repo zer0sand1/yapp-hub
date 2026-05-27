@@ -4,7 +4,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(160deg, #c4907a 0%, #a65d48 100%);
   cursor: pointer;
   z-index: 9999;
 }
@@ -15,19 +15,19 @@
 }
 
 .title {
-  font-family: var(--font-family);
-  font-size: 1.75rem;
-  font-weight: 700;
-  color: #fff;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--cream);
   margin-bottom: 0.75rem;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
 }
 
 .subtitle {
-  font-family: var(--font-family);
-  font-size: 1rem;
-  color: rgba(255, 255, 255, 0.7);
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: rgba(237, 230, 220, 0.7);
   animation: pulse 2s ease-in-out infinite;
+  font-weight: 300;
 }
 
 @keyframes pulse {

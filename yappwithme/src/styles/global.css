@@ -1,11 +1,23 @@
 :root {
-  --font-family: 'Comfortaa', cursive, sans-serif;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Inter', sans-serif;
   --transition-speed: 0.3s;
   --transition-timing: ease;
   --safe-area-top: env(safe-area-inset-top, 0px);
   --safe-area-bottom: env(safe-area-inset-bottom, 0px);
   --safe-area-left: env(safe-area-inset-left, 0px);
   --safe-area-right: env(safe-area-inset-right, 0px);
+
+  /* Stone & Fire palette */
+  --stone: #d8cfc4;
+  --terracotta: #c4907a;
+  --sienna: #a65d48;
+  --indigo: #3d3a5c;
+  --espresso: #2a1e1a;
+  --ink: #0f0c0a;
+  --charcoal: #3a3228;
+  --warm-gray: #7a7068;
+  --cream: #ede6dc;
 }
 
 * {
@@ -16,7 +28,7 @@
 
 html,
 body {
-  font-family: var(--font-family);
+  font-family: var(--font-sans);
   font-size: clamp(14px, 1.5vw, 18px);
   overflow: hidden;
   height: 100%;
@@ -38,10 +50,6 @@ body {
   height: 100%;
   width: 100%;
 }
-
-.tier-1 { color: var(--tier-1-accent); }
-.tier-2 { color: var(--tier-2-accent); }
-.tier-3 { color: var(--tier-3-accent); }
 
 @media (max-width: 768px) {
   :root {

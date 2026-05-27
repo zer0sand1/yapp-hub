@@ -5,7 +5,7 @@ function OfflineFallback() {
     <div
       className={styles.gradient}
       style={{
-        background: 'linear-gradient(135deg, #2c3e50 0%, #3498db 25%, #2c3e50 50%, #3498db 75%, #2c3e50 100%)',
+        background: 'linear-gradient(160deg, #d8cfc4 0%, #c4907a 50%, #a65d48 100%)',
       }}
     />
   );
