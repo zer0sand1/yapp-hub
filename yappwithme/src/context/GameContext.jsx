@@ -162,6 +162,11 @@ function gameReducer(state, action) {
         ...initialState,
         isLoading: false,
         questions: state.questions,
+        questionsRemaining: {
+          1: state.questions.filter((q) => q.tier === 1).map((q) => q.id),
+          2: state.questions.filter((q) => q.tier === 2).map((q) => q.id),
+          3: state.questions.filter((q) => q.tier === 3).map((q) => q.id),
+        },
         isOnline: state.isOnline,
       };
 

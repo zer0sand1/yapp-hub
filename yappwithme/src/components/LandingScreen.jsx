@@ -10,6 +10,8 @@ function LandingScreen() {
   };
 
   const handlePlayRemotely = () => {
+    sessionStorage.removeItem('yappwithme_room');
+    dispatch({ type: 'RESET_GAME' });
     dispatch({ type: 'SET_MODE', payload: 'remote' });
     dispatch({ type: 'SET_PHASE', payload: 'lobby' });
   };

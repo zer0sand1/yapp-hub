@@ -13,12 +13,15 @@ function generateCode() {
   return code;
 }
 
-function createRoom(hostConnectionId) {
+function createRoom(hostConnectionId, hostName) {
   const code = generateCode();
+  const host = hostName
+    ? { id: hostConnectionId, name: hostName.trim(), passesRemaining: 3, answersPerTier: { 1: 0, 2: 0, 3: 0 }, questionsAnswered: [] }
+    : null;
   const room = {
     code,
     hostConnectionId,
-    players: [],
+    players: host ? [host] : [],
     gameState: {
       phase: 'lobby',
       tier: 1,

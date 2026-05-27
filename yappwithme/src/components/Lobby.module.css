@@ -110,6 +110,35 @@
   letter-spacing: 0.3em;
 }
 
+.copyCodeButton {
+  margin-top: 0.25rem;
+  padding: 0.3rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-family: var(--font-family);
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.copyCodeButton:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.inviteMessage {
+  font-family: var(--font-family);
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.7);
+  text-align: center;
+  margin-bottom: 1.25rem;
+}
+
+.inviteMessage strong {
+  color: #fff;
+}
+
 .shareButton {
   padding: 0.7rem 2rem;
   border: 2px solid rgba(255, 255, 255, 0.3);

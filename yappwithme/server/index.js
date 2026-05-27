@@ -70,8 +70,9 @@ wss.on('connection', (ws) => {
 
     switch (type) {
       case 'create_room': {
-        const room = createRoom(connectionId);
-        sendTo(connectionId, { type: 'room_created', payload: { code: room.code, connectionId } });
+        const { name: hostName } = payload || {};
+        const room = createRoom(connectionId, hostName);
+        sendTo(connectionId, { type: 'room_created', payload: { code: room.code, connectionId, players: room.players } });
         break;
       }
 
@@ -104,7 +105,7 @@ wss.on('connection', (ws) => {
         room.gameState.phase = 'number_pick';
         broadcast(room.code, {
           type: 'game_started',
-          payload: { gameState: room.gameState },
+          payload: { gameState: room.gameState, players: room.players },
         });
         break;
       }
@@ -118,9 +119,19 @@ wss.on('connection', (ws) => {
         room.gameState.currentQuestionId = questionId;
         room.gameState.questionsRemaining = remaining;
         room.gameState.lastAnswererId = room.gameState.currentAnswererId;
-        room.gameState.currentAnswererId = null;
-        room.gameState.phase = 'bottle_spin';
-        broadcast(room.code, { type: 'number_selected', payload: { gameState: room.gameState } });
+
+        if (room.players.length === 2) {
+          const otherPlayer = room.players.find((p) => p.id !== room.gameState.lastAnswererId);
+          const answerer = otherPlayer || room.players[0];
+          room.gameState.currentAnswererId = answerer.id;
+          room.gameState.lastAnswererId = answerer.id;
+          room.gameState.phase = 'question';
+          broadcast(room.code, { type: 'number_selected', payload: { gameState: room.gameState } });
+        } else {
+          room.gameState.currentAnswererId = null;
+          room.gameState.phase = 'bottle_spin';
+          broadcast(room.code, { type: 'number_selected', payload: { gameState: room.gameState } });
+        }
         break;
       }
 
@@ -144,12 +155,7 @@ wss.on('connection', (ws) => {
           player.questionsAnswered.push(questionId);
         }
         const allAboveThreshold = room.players.every(
-          (p) => {
-            const adjusted = p.id === playerId
-              ? { ...p, answersPerTier: { ...p.answersPerTier, [tier]: p.answersPerTier[tier] + 1 } }
-              : p;
-            return adjusted.answersPerTier[tier] >= 2;
-          }
+          (p) => p.answersPerTier[tier] >= 2
         );
         if (allAboveThreshold && tier < 3) {
           room.gameState.phase = 'tier_prompt';

@@ -53,6 +53,10 @@ export function useWebSocket(dispatch) {
         case 'room_created':
           dispatch({ type: 'SET_ROOM_CODE', payload: payload.code });
           dispatch({ type: 'SET_IS_HOST', payload: true });
+          if (payload.players) {
+            dispatch({ type: 'SET_PLAYERS', payload: payload.players });
+          }
+          sessionStorage.removeItem('yappwithme_room');
           sessionStorage.setItem('yappwithme_room', JSON.stringify({ code: payload.code, name: '' }));
           break;
 
@@ -68,6 +72,7 @@ export function useWebSocket(dispatch) {
           break;
 
         case 'game_started':
+          if (payload.players) dispatch({ type: 'SET_PLAYERS', payload: payload.players });
           dispatch({ type: 'SET_PHASE', payload: 'number_pick' });
           break;
 

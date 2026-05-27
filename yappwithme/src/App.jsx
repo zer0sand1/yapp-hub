@@ -52,6 +52,14 @@ function AppContent() {
     };
   }, [dispatch]);
 
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('join')) {
+      dispatch({ type: 'SET_MODE', payload: 'remote' });
+      dispatch({ type: 'SET_PHASE', payload: 'lobby' });
+    }
+  }, [dispatch]);
+
   const isRemote = state.mode === 'remote';
   const { send } = useWebSocket(isRemote ? dispatch : null);
   const isGamePhase = ['number_pick', 'bottle_spin', 'question', 'tier_prompt'].includes(state.phase);
