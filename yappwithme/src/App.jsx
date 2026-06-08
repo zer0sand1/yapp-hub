@@ -6,6 +6,7 @@ import GrainOverlay from './components/GrainOverlay';
 import BackgroundGradient from './components/BackgroundGradient';
 import OfflineFallback from './components/OfflineFallback';
 import LandingScreen from './components/LandingScreen';
+import GraceScreen from './components/GraceScreen';
 import NameEntry from './components/NameEntry';
 import HandoffScreen from './components/HandoffScreen';
 import PlayerStrip from './components/PlayerStrip';
@@ -15,11 +16,13 @@ import SessionSummary from './components/SessionSummary';
 import Lobby from './components/Lobby';
 import ConfirmModal from './components/ConfirmModal';
 import { useWebSocket } from './hooks/useWebSocket';
+import { isOnlineDisabledInProd } from './config/featureFlags';
 
 function AppContent() {
   const { db, isReady, error: dbError, isRetrying, query, retry } = useDatabase();
   const { state, dispatch } = useGameContext();
   const [showEndConfirm, setShowEndConfirm] = useState(false);
+  const onlineDisabled = isOnlineDisabledInProd();
 
   useEffect(() => {
     if (isReady && db) {
@@ -57,10 +60,14 @@ function AppContent() {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     if (params.get('join')) {
+      if (onlineDisabled) {
+        dispatch({ type: 'SET_PHASE', payload: 'grace' });
+        return;
+      }
       dispatch({ type: 'SET_MODE', payload: 'remote' });
       dispatch({ type: 'SET_PHASE', payload: 'lobby' });
     }
-  }, [dispatch]);
+  }, [dispatch, onlineDisabled]);
 
   // Initialize first question when entering question phase with no question
   useEffect(() => {
@@ -286,6 +293,9 @@ function AppContent() {
       <GrainOverlay />
 
       {state.phase === 'landing' && <LandingScreen />}
+      {state.phase === 'grace' && (
+        <GraceScreen onBack={() => dispatch({ type: 'RESET_GAME' })} />
+      )}
       {state.phase === 'names' && <NameEntry />}
       {state.phase === 'lobby' && <Lobby send={send} />}
 
