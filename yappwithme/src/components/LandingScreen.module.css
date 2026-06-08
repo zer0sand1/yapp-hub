@@ -81,3 +81,12 @@
 .secondaryBtn:hover {
   color: var(--charcoal);
 }
+
+.secondaryBtnDisabled {
+  color: rgba(122, 112, 104, 0.45);
+  cursor: default;
+}
+
+.secondaryBtnDisabled:hover {
+  color: rgba(122, 112, 104, 0.45);
+}
